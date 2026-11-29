@@ -71,6 +71,35 @@ User
       └── Policy 4
 ```
 
+### Group Matching Rules
+
+Groups also have a **Matching rules** field that accepts JSON rules evaluated using `python-rule-engine`. For A2A and MCP integrations, pass an input statement containing the values used to select a group for RLS. Intugle evaluates the statement against each group's matching rules and uses the matching groups' RLS policies. Matching rules select groups; unlike RLS `condition` filters, they do not filter rows directly. The input statement is also distinct from a policy `statements` entry.
+
+For example, the following rules match when `customer` is `"gold"` **and** `cart.total` is greater than `1000`:
+
+```json
+{
+  "all": [
+    {
+      "path": "$.customer",
+      "value": "gold",
+      "operator": "equal"
+    },
+    {
+      "path": "$.cart.total",
+      "value": 1000,
+      "operator": "greater_than"
+    }
+  ]
+}
+```
+
+For example, an input statement containing `{"customer": "gold", "cart": {"total": 1500}}` matches these rules, so the group's RLS policies can be applied.
+
+Each `path` selects a value from the JSON data, `operator` specifies the comparison, and `value` is the value to compare against. Every rule in `all` must match for the group to match.
+
+See the `python-rule-engine` documentation for [supported operators](https://github.com/santalvarez/python-rule-engine/blob/main/docs/operators.md) and [condition structures](https://github.com/santalvarez/python-rule-engine/blob/main/docs/rules.md) (including `all`, `any`, and `not`). The **Matching rules** field uses the condition object shown above; the library's full rule examples wrap conditions in `name` and `conditions` fields.
+
 ---
 
 ## 2. Object-Level Security (OLS)

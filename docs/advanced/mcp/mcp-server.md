@@ -22,19 +22,44 @@ This guide shows how to connect MCP clients (Claude Desktop, Cursor, etc.) to In
 
 ## Getting Credentials
 
-1. Navigate to your deployed **ChatApp** in Intugle
-2. Open **Settings** or **Deploy Wizard**
-3. Copy the **MCP URL** and **API Key**
+You can connect external MCP clients to Intugle in two modes:
+
+### Mode 1: Developer MCP (Dev Agents) — Recommended for Developers
+To connect your local AI development environment (Cursor, Claude Desktop) to your workspace agents:
+
+![Developer MCP Server Configuration](/img/manual/developer-mcp-server.png)
+
+1. Navigate to **Prompt Flow** → **Agent Configurator** → **MCP Server**.
+2. **Exposed Dev Agents:** View and select which agents and tools are exposed to your local client (such as *Data Analysis*, *Metadata Exploration*, or connected external tools).
+3. **Copy MCP URL:** Copy your workspace MCP endpoint (e.g., `https://dev.intugle.ai/mcp`).
+4. **Generate / Copy API Key:** Click **Generate API Key** (Workspace Administrator required). Copy the bearer token.
+5. **Ready-to-Use Config:** Copy the pre-generated JSON snippet directly into your local client configuration.
+
+:::warning API Key Invalidation
+Regenerating an MCP Server API key immediately revokes the prior key and disconnects all external client sessions using that credential.
+:::
+
+---
+
+### Mode 2: Deployed ChatApp MCP — For Production Client Integrations
+To connect an MCP client to a specific, production-deployed ChatApp:
+
+1. On the **Homepage**, locate the deployed ChatApp card under **Deployed Apps**.
+2. Click **⋯ (three dots)** → **Settings** (or open the deployment wizard).
+3. Open the **MCP Configuration** panel.
+4. Copy the ChatApp-specific **MCP URL** and **API Key**.
+
+---
 
 ![MCP Configuration Panel](./images/mcp-config-panel.png)
 
-The MCP Configuration panel shows:
+The MCP Configuration panel provides:
 - **MCP URL**: Your endpoint (e.g., `https://dev.intugle.ai/mcp`)
 - **API Key**: Your JWT token (masked, with copy button)
-- **Expiration**: Token expiry date
+- **Expiration**: Token expiry timestamp
 - **Authentication**: Required `Authorization: Bearer <api-key>` header
 - **Optional Headers**: `x-session-id` and `x-extra-params`
-- **MCP Client Configuration**: Ready-to-use JSON config for Claude Desktop
+- **MCP Client Configuration**: Pre-built JSON blocks for Claude Desktop and Cursor
 
 ## Client Setup
 

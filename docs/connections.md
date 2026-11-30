@@ -65,18 +65,72 @@ In the example above, the workspace has one connection:
 
 The lower section of the page lets you connect a new data source. Click any tile to begin the setup for that source type.
 
+### Native Data Sources & Connectors
+
 | Source | Description |
 |---|---|
-| **Upload File** | Upload a CSV, Excel, or other file directly to your workspace |
-| **MySQL** | Connect to a MySQL relational database |
-| **PostgreSQL** | Connect to a PostgreSQL relational database |
-| **Snowflake** | Connect to a Snowflake cloud data warehouse |
-| **Databricks** | Connect to a Databricks workspace |
-| **Salesforce** | Connect to your Salesforce CRM |
-| **Azure Data Lake** | Connect to Azure Data Lake Gen2 storage |
-| *(and more)* | Scroll down to see all available connectors |
+| **Knowledge Base** | Upload documents (PDF, Word, TXT, Markdown) or web links with configurable OCR and parsing |
+| **Upload File** | Upload CSV, Excel, or parquet datasets directly to your workspace |
+| **PostgreSQL & MySQL** | Connect directly to relational database instances |
+| **Snowflake** | Connect to Snowflake cloud data warehouse schemas |
+| **Databricks** | Connect to Databricks SQL Warehouses or Unity Catalog |
+| **Salesforce Data Cloud** | Connect to Salesforce enterprise data objects |
+| **Amazon Redshift** | Connect to AWS Redshift clusters |
+| **Microsoft SQL Server** | Connect to on-premise or cloud SQL Server databases |
+| **Google BigQuery** | Connect using service account keys (see [BigQuery Guide](./advanced/Connections/bigquery.md)) |
+| **Oracle Database** | Connect to Oracle enterprise databases |
+| **Cloud Object Storage** | Connect to **Amazon S3**, **Azure Blob Storage**, or **Azure Data Lake Gen2** (see [ADLS](./advanced/Connections/adls.md) and [Azure Blob](./advanced/Connections/azureblob.md)) |
 
-Use the **Search here** box (top right of the grid) to quickly find a specific connector type.
+### Fivetran Managed Connectors
+
+Intugle includes an integrated connector directory powered by **Fivetran**, allowing instant connection to 100+ enterprise SaaS platforms and databases without writing custom ETL pipelines:
+- **CRM & Marketing:** HubSpot, Salesforce Marketing Cloud, Marketo, Google Ads, Facebook Ads
+- **Finance & ERP:** Stripe, QuickBooks, NetSuite, SAP, Xero
+- **Productivity & Support:** Zendesk, Jira, ServiceNow, Intercom, Asana
+- **E-Commerce:** Shopify, WooCommerce, Amazon Seller Central
+
+Search for any SaaS application in the connector search bar to launch the guided Fivetran authentication and sync flow.
+
+---
+
+## Document Processing & OCR (Knowledge Base)
+
+When adding unstructured documents to your Knowledge Base, Intugle performs automated text extraction, chunking, and semantic vector indexing.
+
+![Document Processing Configuration](/img/manual/knowledge-base-processing-config.png)
+
+### Processing Configuration
+
+Click **Configure Processing** (or the edit icon in the documents table) to customize extraction parameters:
+
+1. **Parser Selection:**
+   - **LlamaParse-Cloud:** High-precision cloud parser optimized for complex PDFs, financial filings, and multi-column tables.
+   - **LiteParse-Open Source:** Fast, efficient parser for digital text documents, Word files, and standard PDFs.
+   - **Visual Language Model (VLM):** Multimodal document parsing using vision models to transcribe diagrams, charts, and embedded visuals directly into structured context.
+
+2. **Optical Character Recognition (OCR):**
+   - For scanned PDFs, invoices, and image-based files, enable OCR to transcribe non-digital text.
+   - **Supported OCR Engines:**
+     - **Tesseract:** Lightweight, open-source OCR engine.
+     - **Azure Document Intelligence:** Enterprise cognitive OCR from Microsoft Azure.
+     - **AWS Textract:** Amazon Web Services optical character and form recognition.
+     - **Google Document Intelligence:** Google Cloud DocumentAI OCR engine.
+
+:::note PaddleOCR Removed
+PaddleOCR is no longer supported and was retired in the multi-provider OCR service refactor.
+:::
+
+3. **Retrieval Type & Chunking Strategy:**
+   - **Retrieval Type:** Configure **AgenticRAG** for dynamic agent-driven retrieval or standard semantic similarity matching.
+   - **Chunking Strategy:** Token-based chunking with customizable **Chunk Size** (e.g., 512 tokens) and **Chunk Overlap** (e.g., 50 tokens) to optimize downstream agent reasoning.
+
+### Document Management & Summaries
+
+- **Document Details Panel:** Click any uploaded document to view file metadata, page count, processing status, and the AI-generated document summary.
+- **Preview & Re-processing:** Preview original PDF pages directly in the browser. If a document failed during initial upload, click **Retry Processing** to rerun extraction.
+- **Access Control:** Individual documents receive unique resource IDs (e.g., `local:id-xxxx`) and can be restricted to specific user groups via [Document Authorization](./advanced/authorization.md).
+
+---
 
 ---
 
@@ -139,3 +193,7 @@ The Data Profiling step provides comprehensive analysis of your data:
 Once complete: **"Semantic Data Graph Generated! You can now start exploring and analyzing your data."**
 
 A chat input at the bottom lets you query the data directly from this view, with a **Deploy** button to publish what you build into an app.
+
+:::tip Exploring Your Knowledge Graph
+Once the initial Semantic Data Graph is generated, switch to the **Context Graph Explorer** on the Agents Service page to visually inspect domains, tables, business concepts, few-shot examples, documents, and unlinked nodes. See the [Context Graph Explorer Guide](./advanced/context-graph.md).
+:::

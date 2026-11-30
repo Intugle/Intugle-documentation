@@ -71,6 +71,20 @@ User
       └── Policy 4
 ```
 
+### Managing Policies in the Application UI
+
+To manage members, groups, and policies in the Intugle web interface:
+
+1. **Navigate to Access Control:** Open **Settings** (user icon in bottom sidebar) → **Workspace** → **Access Control**.
+2. **Access Groups:** Select the **Groups** tab to create teams (e.g., `Sales Analytics`, `Regional Reps`). Add workspace members to groups.
+3. **Policies Tab:** Select the **Policies** sub-tab to view, create, or edit policies.
+4. **Authoring Policy JSON:** 
+   - Click **+ New Policy**.
+   - Enter a descriptive policy name and description.
+   - Paste or author the policy in the interactive JSON code editor. The editor validates syntax against the Intugle authorization schema.
+   - Click **Save Policy**.
+5. **Attach Policies:** Open a user profile or group detail drawer and assign one or more policies from the policy library.
+
 ---
 
 ## 2. Object-Level Security (OLS)

@@ -363,19 +363,37 @@ Click the dashboard to open it:
 | **View / Edit** | Toggle between view and edit modes |
 | **Widgets** | Pinned charts and tables |
 
-For the complete workflow and current interface screenshots, see [Dashboards on the Homepage](./homepage#4c-dashboards).
+For the complete workflow and current interface screenshots, see [Dashboards on the Homepage](./homepage#5c-dashboards).
 
 ---
 
 ## Step 8: Create a Data Product
 
-**Data Products** are structured data pipelines that process and enrich your data using the Semantic Data Graph.
+**Data Products** are curated, enriched datasets produced by joining, transforming, and calculating metrics across multiple tables. You can create Data Products through conversational AI in chat or from the Semantic Data Graph.
 
-### 8.1 Start from the Semantic Data Graph
+### 8.1 In-Chat Data Product Creation (GenUI Workflow)
 
-After generating your Semantic Data Graph (Step 5), you can deploy it as a Data Product.
+You can ask the AI agent to build a Data Product directly from any chat session:
 
-The Semantic Data Graph agent guides you through these steps:
+1. **Ask in Chat:** Type a prompt such as:
+   ```
+   Create a Data Product named Customer_360 joining customers, orders, and support_tickets
+   ```
+2. **Review the Plan:** The agent generates an interactive **Data Product Card** with three tabs:
+   - **Plan:** Outlines the grain, required source tables, and business logic.
+   - **Code:** Displays the generated analytical SQL transformation query. You can inspect and edit the query directly.
+   - **Results:** Displays a live tabular preview of the output dataset.
+3. **Interactive Review Interrupts:**
+   - **Attribute Selection:** Choose which columns to include or exclude from each source table.
+   - **Aggregations & Calculated Fields:** Define calculated metrics (such as `Total Spend = SUM(order_amount)` or `Avg Ticket Duration`).
+   - **Join Verification:** Confirm or modify the primary/foreign join keys.
+4. **Publish in Chat:** Click **Publish** inside the chat tool card. The dataset is materialized and published as an active Data Product in your workspace.
+
+---
+
+### 8.2 Publish via Deployment Wizard
+
+You can also deploy full workspace pipelines from the **Agents Service** page:
 
 | Step | Description |
 |------|-------------|

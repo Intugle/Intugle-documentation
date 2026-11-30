@@ -39,8 +39,9 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 | **Agents** | Specialised AI modules that each handle a different type of task (data analysis, web search, document lookup, etc.). You can toggle them on/off per query. |
 | **Scope** | A filter that limits which data the AI can access — by domain, table, app, or tag. Useful for focusing queries on a specific part of your business. |
 | **Semantic Data Graph** | A visual map of all your data tables and their relationships, built automatically when you connect data. The AI uses this to understand your schema. |
+| **Context Graph Explorer** | An interactive canvas mapping the entire knowledge graph: domains, tables, columns, concepts, documents, few-shots, and cached questions with semantic search. |
 | **ChatApp** | A deployed conversational AI app that your team or customers can use to ask questions — without needing access to the full Intugle platform. |
-| **Data Product** | A structured, processed dataset output from a data pipeline — like a materialised view or ETL result. |
+| **Data Product** | A structured, processed dataset output from a data pipeline or in-chat conversational flow. |
 | **Dashboard** | A visual app with charts, tables, and metrics built from your connected data. |
 | **Few-Shots** | Example question-and-answer pairs that train the AI to respond more accurately for your specific business context. |
 
@@ -52,11 +53,11 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 |---|---|
 | **Ask questions** | Type any question about your data and get instant AI-generated answers |
 | **Deploy ChatApps** | Build conversational AI apps for your team or customers |
-| **Create Data Products** | Build and run structured data pipelines |
+| **Create Data Products** | Build and run structured data pipelines in chat or via the deploy wizard |
 | **Build Dashboards** | Visualise your data with charts and metrics |
-| **Connect Data Sources** | Link databases, files, APIs, and cloud storage |
-| **Configure Agents** | Customise how AI agents reason over your data |
-| **Automate with Prompt Flow** | Chain prompts and logic into automated workflows |
+| **Connect Data Sources** | Link databases, files, APIs, Knowledge Bases, and cloud storage |
+| **Configure Agents & MCP** | Customise prompts, author skills, connect MCP tools, and configure dev agents |
+| **Automate & Schedule** | Automate workflows with Prompt Flow and schedule background jobs |
 
 ---
 
@@ -64,13 +65,15 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 
 | Page | What It Covers |
 |---|---|
-| [Page 1 — Homepage](./homepage) | The main hub — chat, workspace, deployed apps, sessions |
-| [Page 2 — Data Connections](./connections) | Connecting and managing data sources |
-| [Page 3 — New Session](./new-session) | Starting a fresh data conversation |
+| [Page 1 — Homepage](./homepage) | The main hub — chat, workspace, multiple ChatApps, published artifacts, sessions |
+| [Page 2 — Data Connections](./connections) | Connecting and managing data sources, Knowledge Base, and Fivetran |
+| [Page 3 — New Session](./new-session) | Starting a fresh data conversation, Context Graph exploration, and Fix Me refinement |
 | [Page 4 — Sessions](./sessions) | Viewing and resuming past conversations |
-| [Page 5 — Prompt Flow & Agents](./prompt-flow) | Agent Configurator, Few-Shots, Analytics Catalog, Metadata, Semantic Data Graph |
-| [Page 6 — Profile & Settings](./profile) | Managing your account and workspaces |
+| [Page 5 — Prompt Flow & Agents](./prompt-flow) | Agent Configurator, Few-Shots, Concepts, Metadata, Cache, Memory, Jobs, Observability |
+| [Page 6 — Profile & Settings](./profile) | Managing your account, workspace IAM, access control, and compute engines |
+| [Context Graph Explorer](./advanced/context-graph) | Interactive visual explorer for domains, tables, concepts, and semantic relationships |
 | [Activity (Beta)](./advanced/context-history) | Reviewing context and configuration changes across a workspace |
+| [MCP & Connectors](./advanced/mcp/overview) | Connecting developer tools and configuring external tool permissions |
 
 ---
 

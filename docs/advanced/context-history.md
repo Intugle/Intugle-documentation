@@ -8,7 +8,7 @@ sidebar_position: 8
 
 **Activity (Beta)** is a read-only, workspace-wide record of meaningful changes to AI context, workspace configuration, data setup, and deployments.
 
-<!-- Screenshot: Activity page with the toolbar, filter sidebar, and timeline. -->
+![Activity page with toolbar, filters, and timeline](/img/manual/activity-timeline.png)
 
 ---
 
@@ -40,8 +40,6 @@ You can open Activity in two ways:
 
 1. **From Prompt Flow:** Open **Prompt Flow** in the left navigation and select **Activity (Beta)**.
 2. **From contextual Activity shortcuts:** Supported areas include an **Activity** shortcut that opens Activity pre-filtered to that area or item.
-
-<!-- Screenshot: Prompt Flow navigation showing Activity (Beta) and a contextual Activity shortcut. -->
 
 Contextual shortcuts are available from supported areas, including:
 
@@ -92,7 +90,7 @@ Activity focuses on meaningful changes to workspace configuration, AI context, d
 
 Click the **Activity coverage** help icon (`?`) in the toolbar to view what is tracked in your current deployment.
 
-<!-- Screenshot: Activity coverage dialog showing Tracked, Partial, Untracked, and Remaining areas. -->
+![Activity coverage dialog showing Tracked, Partial, and Untracked areas](/img/manual/activity-coverage.png)
 
 The coverage dialog uses the following statuses:
 
@@ -108,8 +106,6 @@ Coverage reflects what is enabled in your current environment, so available cate
 ---
 
 ## 5. Using the Activity Page
-
-<!-- Screenshot: Complete Activity page showing toolbar, filters, timeline rows, and pagination controls. -->
 
 ### Toolbar
 
@@ -150,8 +146,6 @@ Available filter values and counts update dynamically to reflect the current fil
 ## 6. Reviewing an Event
 
 Click any row in the timeline to open the **Change details** side panel.
-
-<!-- Screenshot: Change details drawer showing a field diff and complete JSON comparison. -->
 
 The side panel displays:
 

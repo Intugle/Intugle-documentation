@@ -63,14 +63,14 @@ The page has **nine tabs** in the left navigation panel:
 
 | Tab | Purpose |
 |---|---|
-| **Agent Configurator** | Edit the prompts that control how each AI agent behaves |
+| **Agent Configurator** | Edit agent prompts, manage skills, configure MCP connectors, and set up developer MCP servers |
 | **Few-Shots** | Create example Q&A pairs to train the AI |
 | **Concepts** | Define business concepts and metric formulas (formerly Analytics Catalog) |
 | **Metadata** | View and edit table/column descriptions with Use Case Summary |
 | **Cache** | View and manage cached questions for faster responses |
-| **Memory** | Configure Universal Instructions that apply globally |
-| **Jobs** | (Coming Soon) Manage scheduled jobs |
-| **Observability** | Monitor and analyze AI agent interactions |
+| **Memory** | Manage workspace and ChatApp user memories, update triggers, and retrieval parameters |
+| **Jobs** | Manage scheduled background tasks, inspect run execution logs, and view asset dependency graphs |
+| **Observability** | Monitor AI agent interactions, inspect evaluation metrics, and analyze query performance |
 | **Activity (Beta)** | Review a workspace-wide timeline of tracked context and configuration changes |
 
 ### Global Controls (Top-Right)
@@ -85,40 +85,61 @@ The page has **nine tabs** in the left navigation panel:
 
 ## Tab 1 — Agent Configurator
 
-The Agent Configurator lets you customize the instructions and reusable capabilities that control how each AI agent processes your questions. Use **Prompts** to edit system prompts and **Skills** to manage reusable, file-based instructions.
+The **Agent Configurator** lets you customize how each AI agent processes questions, manages reusable capabilities, connects to external MCP tools, and exposes development agents to local coding assistants.
+
+### Sub-Navigation
+
+The Agent Configurator features four dedicated sections in the left sub-navigation:
+
+| Section | What It Does |
+|---|---|
+| **Prompts** | View the visual agent flow, select active agents, edit task prompts, configure classifiers, and toggle response structures |
+| **Skills** | Manage reusable, file-based agent instructions (`SKILL.md`) and supporting workspace resources |
+| **MCP Connectors** | Connect external Model Context Protocol (MCP) servers and configure tool-level permissions for agents |
+| **MCP Server** | Access the Developer MCP Server credentials and configure local developer client integrations (Cursor, Claude Desktop) |
+
+---
+
+### Prompts & Agent Flow
+
+The **Prompts** tab provides an interactive canvas and configuration controls for your agent pipeline.
 
 ![Agent Configurator tab](/img/manual/pf-agent-configurator.png)
 
-### Three-Panel Layout
+#### Controls & Canvas Features
 
-| Panel | What It Shows |
-|---|---|
-| **Left: Categories** | List of all AI agent types |
-| **Center: Subcategories & Tasks** | The specific tasks within each agent |
-| **Right: Prompt Editor** | View/edit the actual prompt text |
+1. **Agent Flow Selector:** Switch between different agent flows, such as the standard conversational pipeline or specialized classifier task flows.
+2. **Interactive Flowchart Canvas:** Shows the sequence of agents and decision steps. Click on any node in the canvas to open its prompt editor.
+3. **Active Agents Counter (`Agents X/Y`):** Open the active agent selector to toggle individual specialist agents on or off. Click **Apply** to commit changes or **Reset** to revert to workspace defaults.
+4. **Prompt Editor Drawer:** When an agent task node is selected, edit the system instructions, test prompts with sample input, and save versioned updates.
+5. **Admin Mode:** Enable the **Admin** toggle in the top-right header to modify prompts. When disabled, prompts are displayed in read-only mode.
 
-### Agent Categories Explained
+#### Response Configuration: Show the SQL Behind an Answer
 
-Each agent is a specialist that handles a specific type of task:
+In the response configuration settings, administrators can enable the **Query Use** (`query_use`) toggle. 
+- When enabled, the AI response includes the exact SQL query generated to produce the result table or chart, allowing users to verify data lineage and query logic directly in chat.
+- When disabled (default), only the final answer and visualizations are presented.
+
+#### Classifier Tasks
+
+In addition to standard prompt tasks, the flow supports **Classifier Tasks**:
+- Define a system instruction and decision schema (such as **Choice**, **Score**, or **Boolean/Null**).
+- Used by orchestration agents to categorize incoming queries, determine confidence thresholds, or route requests to specialized sub-agents.
+
+#### Specialist Agent Categories Explained
+
+Each agent specializes in a distinct stage of the reasoning and query execution pipeline:
 
 | Agent | Role | When It's Called |
 |---|---|---|
-| **Orchestration Agent** | The "manager" — decides which specialist to call | Every question goes through this first |
-| **Semantic Graph Agent** | Navigates table relationships | When questions involve multiple related tables |
-| **MetaData Analysis** | Understands table structure | When the AI needs to know what columns exist |
-| **Data Analysis** | Writes and runs SQL queries | When you ask for specific data or metrics |
-| **Data Transformation** | Cleans and reshapes data | When data needs formatting or aggregation |
-| **Link Discovery** | Finds hidden relationships | When discovering new table connections |
-| **Document Search** | Searches uploaded documents | When questions relate to PDFs, Word docs, etc. |
-| **Web Search** | Searches the internet | When contextual web information is needed |
-
-### How to Edit an Agent Prompt
-
-1. Click an **agent category** (left panel)
-2. Select a **subcategory** (center panel)
-3. Choose a **task** (center panel)
-4. Edit the prompt in the **Prompt Editor** (right panel)
-5. Click **Save** — changes take effect immediately
+| **Orchestration Agent** | The coordinator — decides which specialist to invoke | Initial query triage and routing |
+| **Semantic Graph Agent** | Navigates the context graph and table relationships | Complex questions across multi-table domains |
+| **MetaData Analysis** | Analyzes table definitions, column types, and glossary terms | Schema grounding and column discovery |
+| **Data Analysis** | Formulates and executes SQL queries against connected databases | Quantitative data retrieval and aggregations |
+| **Data Transformation** | Cleans, filters, and reshapes tabular results | Formatting, pivot operations, and calculations |
+| **Link Discovery** | Identifies potential foreign keys and semantic links | Graph generation and relationship discovery |
+| **Document Search** | Searches and retrieves text from unstructured documents | Questions referencing uploaded PDFs and docs |
+| **Web Search** | Searches external web sources for current context | When external industry or live information is requested |
 
 ---
 
@@ -160,6 +181,38 @@ Administrators manage the seed Skills workspace used to provision skills for sub
 :::tip Skill-writing guidance
 Describe when the skill should be used, what inputs it expects, the steps it should take, and the output it must return. Include concise examples when the task has important business rules or edge cases.
 :::
+
+---
+
+### MCP Connectors
+
+The **MCP Connectors** section enables your Intugle agents to use external tools and capabilities exposed via the Model Context Protocol (MCP).
+
+![MCP Connectors Directory and Custom Server Setup](/img/manual/mcp-connectors-overview.png)
+
+- **Browse Connector Directory:** Install pre-built integrations for external platforms (such as GitHub, Slack, web scrapers, or ticketing systems).
+- **Custom MCP Server:** Connect private or proprietary MCP endpoints by specifying the server URL, transport type (SSE or Streamable HTTP), and header-based authentication.
+- **Tool-Level Permissions:** Configure granular allow/deny permissions for specific tools exposed by each connector, ensuring agents only invoke safe, authorized actions.
+
+For complete integration steps and tool authorization details, see the [MCP Connectors Guide](./advanced/mcp/mcp-connectors.md).
+
+---
+
+### MCP Server (Developer MCP & Dev Agents)
+
+The **MCP Server** section allows local developer tools (such as Claude Desktop, Cursor, or custom development environments) to connect directly to Intugle's development agents.
+
+![Developer MCP Server and Dev Agents Configuration](/img/manual/developer-mcp-server.png)
+
+- **Developer Endpoint & API Key:** View the workspace MCP Server URL and generate or regenerate developer API keys (Administrator privileges required).
+- **Agent Selection:** Select which development agents (e.g., *Data Analyst*, *Metadata Explorer*) and custom tools are exposed to your local client.
+- **Client Configuration:** Copy pre-formatted JSON configurations directly into your client's settings file (`claude_desktop_config.json` or Cursor MCP settings).
+
+:::warning Key Invalidation
+Regenerating an MCP Server API key immediately invalidates all active sessions and existing client configurations using that key.
+:::
+
+For complete client configuration and tool payload specifications, see [MCP Server Configuration](./advanced/mcp/mcp-server.md).
 
 ---
 
@@ -356,55 +409,131 @@ The Cache feature stores previously asked questions and their responses for fast
 
 ---
 
-## Tab 6 — Memory (Universal Instructions)
+## Tab 6 — Memory
 
-The Memory tab contains **Universal Instructions** - global instructions that apply to all AI interactions for your subscription.
+The **Memory** tab provides a dual-panel workspace that combines **Universal Instructions** (global rules applied to all queries) with persistent **User Memory** (dynamically learned preferences and facts per user).
 
-![Memory - Universal Instructions](/img/manual/memory-universal-instructions.png)
+![Memory Management: Universal Instructions and User Memory](/img/manual/memory-management.png)
 
+### Layout Overview
 
+The screen is split into two complementary panels:
 
-### What are Universal Instructions?
+1. **Left Panel: Universal Instructions**
+   - **Edit Tab:** Author global system guidelines (e.g., date formats, currency rules, compliance boundaries, tone of voice) that apply to every query regardless of user or agent.
+   - **Version History Tab:** View historical snapshots of universal instructions, inspect commit diffs, and restore earlier revisions.
+   - **Change Notes:** Document why changes were made to provide an audit trail for your team.
 
-Universal Instructions are global rules and guidelines that the AI follows for **every query**, regardless of which agent processes it. Think of them as "always-on" directives.
-
-### Examples of Universal Instructions
-
-| Instruction Type | Example |
-|---|---|
-| **Currency** | "Always report currency values in USD unless otherwise specified" |
-| **Date Format** | "Use fiscal year starting April 1 for all yearly calculations" |
-| **Terminology** | "When referring to 'customers', include only active accounts" |
-| **Formatting** | "Round all percentages to 2 decimal places" |
-| **Compliance** | "Never display personally identifiable information (PII)" |
-
-### Features
-
-| Field | Description |
-|---|---|
-| **Instruction Content** | The actual text of your universal instructions |
-| **Change Note** | Optional description of what you changed (for audit trail) |
-| **Edit Tab** | Modify the current instructions |
-| **Version History Tab** | View and compare previous versions |
-
-### Best Practices
-
-- Keep instructions concise and unambiguous
-- Use bullet points for multiple rules
-- Test changes with sample queries before deploying
-- Document why changes were made using Change Notes
+2. **Right Panel: User Memory**
+   - Automatically records user preferences, specific data filters, and past constraints discovered during conversational sessions.
+   - Unlike static prompts, user memory enables agents to remember context (e.g., *"User prefers metrics in USD"*, *"Always filter out test accounts"*).
 
 ---
 
-## Tab 7 — Jobs (Coming Soon)
+### Managing User Memories
 
-The Jobs tab will allow you to manage scheduled and batch processing jobs. This feature is currently under development.
+- **Scope Selector:** Switch between **Developer Workspace** (internal development testing) or a specific **Deployed ChatApp** (production end-user memory).
+- **User Selector:** Select any team member or end-user from the dropdown to inspect the specific memories recorded for their account.
+- **Search:** Search memory records by keyword to locate specific preferences or statements.
+- **Delete / Edit:** Administrators can remove inaccurate or outdated memory records to prevent agents from retaining obsolete context.
+
+---
+
+### Memory Configuration Dialog
+
+Click **Settings** in the User Memory header to open the configuration dialog:
+
+![App Memory Configuration Settings Dialog](/img/manual/memory-configuration.png)
+
+| Setting | Description |
+|---|---|
+| **Enable Memory** | Toggle user memory extraction and retrieval on or off for this workspace or ChatApp |
+| **Sync Strategy** | Choose between **Immediate** (extract memories after every conversation turn) or **Scheduled** (sync memory in batches via background scheduler) |
+| **Retrieval Top-K** | The maximum number of relevant memory items injected into the agent prompt per query (default: 5) |
+| **Similarity Threshold** | Minimum semantic cosine similarity score required for a memory item to be retrieved |
+| **Import / Export** | Export user memory collections to a ZIP archive or import memories from another environment |
+
+---
+
+## Tab 7 — Jobs & Scheduled Processing
+
+The **Jobs** tab provides full operational visibility and scheduling control over background data processing, vector synchronization, memory maintenance, and automated evaluations.
+
+![Jobs Management Schedules](/img/manual/jobs-management.png)
+
+### Three Sub-Tabs
+
+| Sub-Tab | What It Shows |
+|---|---|
+| **Jobs** | Active and paused scheduled tasks, cron expressions, next run times, and recent execution statuses |
+| **Run Logs** | Detailed historical execution logs, durations, and error traces for all runs |
+| **Asset Schedule Graph** | Interactive DAG showing asset dependencies and scheduled run sequences |
+
+---
+
+### 1. Jobs (Schedules)
+
+The Jobs table lists all recurring tasks configured for the workspace:
+
+| Column | Description |
+|---|---|
+| **Name** | Name of the scheduled job (e.g., *Row Shortlisting*, *Auto Correction*, *Memory Sync*, *Evaluations*) |
+| **Schedule** | Human-readable schedule and cron frequency (e.g., *Every day at 06:00 UTC*) |
+| **Status** | 🟢 **Active** (schedule running normally) or ⏸️ **Paused** |
+| **Next Run** | Scheduled timestamp for the next upcoming execution |
+| **Recent Runs** | Compact status sparkline showing the outcome of recent executions (🟢 Completed, 🔴 Failed, 🔵 Running) |
+| **Deployed App** | Associated ChatApp or workspace |
+| **Actions** | Trigger manual run, pause/resume, edit schedule, or delete |
+
+#### Job Management Actions
+
+- **Search & Filters:** Search jobs by name, filter by status (**All**, **Active**, **Paused**), or filter by **Deployed App**.
+- **Customize Columns:** Click **Columns** to show or hide table fields.
+- **Create Schedule:** Click **+ Create Schedule** to add a new recurring job:
+  1. Select the task type (e.g., *Memory Sync*, *Row Shortlisting*, *Evaluation Metrics*).
+  2. Set the frequency (Daily, Weekly, Hourly, or custom Cron syntax).
+  3. Target the workspace or a specific deployed ChatApp.
+  4. Save and activate the schedule.
+
+---
+
+### 2. Run Logs
+
+![Run Logs execution history](/img/manual/jobs-run-logs.png)
+
+The **Run Logs** tab provides an operational history of background and scheduled job executions:
+
+- **Filtering:** Filter runs by status (**All**, **Completed**, **Running**, **Failed**, **Aborted**), job type, or date range.
+- **Live Polling:** Active runs update automatically in real time, showing execution progress and elapsed duration.
+- **Run Details Drawer:** Click on any run row to view its execution details:
+  - Run ID, job name, schedule affiliation, and timestamp.
+  - Final execution status, duration, and operational remarks.
+  - **Abort Action:** For supported active running tasks (such as active row-shortlisting or auto-correction runs), administrators can click **Abort** to cancel the running job.
+
+:::info Action Availability
+The available actions and metrics in the details drawer depend on the specific task type and its execution state. Completed runs provide immutable audit logs, while active runs expose cancellation options where supported.
+:::
+
+:::tip Workspace Import Setup
+When promoting workspaces via import/export, post-import vector setup jobs (Few-Shots, Concepts, Cache, Row Shortlisting) are automatically logged here. Review the Run Logs tab to verify that all post-import background jobs completed successfully.
+:::
+
+---
+
+### 3. Asset Schedule Graph
+
+The **Asset Schedule Graph** provides an interactive DAG (Directed Acyclic Graph) visualization of data assets and their downstream job dependencies.
+
+![Asset Schedule Graph DAG](/img/manual/asset-schedule-graph.png)
+
+- Visualizes how upstream database connections, tables, and raw documents flow into profiling, business glossary generation, relationship discovery, and vectorization jobs.
+- Identifies pipeline bottlenecks and upstream dependencies before triggering manual re-runs.
 
 ---
 
 ## Tab 8 — Observability
 
-Observability provides comprehensive monitoring and analytics for all AI agent interactions.
+Observability provides comprehensive monitoring, evaluation metrics, and analytics for all AI agent interactions.
 
 ![Observability](/img/manual/observability.png)
 
@@ -413,8 +542,28 @@ Observability provides comprehensive monitoring and analytics for all AI agent i
 The Observability tab gives you full visibility into:
 - What questions users are asking
 - How the AI is responding
-- Performance metrics (execution time, errors)
-- User feedback on responses
+- Performance metrics (execution time, errors, and token latency)
+- User feedback on responses (thumbs up/down and comments)
+- Groundedness and confidence evaluations
+
+### Cached Query Indicator & Zero-Cost Accounting
+
+When an answer is resolved using previously cached query responses:
+- A **Cached** badge is prominently displayed next to the query in the Observability log.
+- **Full Replay:** Completely cached queries bypass LLM inference and are accounted as **$0.00** execution cost.
+- **Partial Replay:** When a query combines cached metadata with new data transformations, the badge reflects partial replay and records only the incremental model inference costs.
+
+### Confidence Evaluation Task
+
+New workspaces have the **Confidence Evaluation** task enabled by default:
+- Automatically scores AI responses on semantic grounding, factual accuracy against retrieved data, and hallucination risk.
+- Displays confidence score distributions across deployed apps, helping administrators detect degrading prompt performance before users report issues.
+
+### Interactive Analytics Drill-Down
+
+The Observability dashboard allows you to drill into specific queries directly from aggregated charts:
+- Click on any bar, trend line, or chart mark (such as an error spike or high-latency point).
+- The queries table automatically filters to display the specific user sessions and questions that occurred at that point in time, enabling instant root-cause analysis.
 
 ### Filters
 
@@ -470,9 +619,31 @@ You can filter the data by multiple criteria:
 
 ## Tab 9 — Activity (Beta)
 
-The **Activity (Beta)** tab provides a read-only, workspace-wide timeline of meaningful changes to AI context, workspace configuration, data setup, and deployments. Use it to see what changed, who changed it, and when—making it easier to troubleshoot unexpected AI behavior and review deployment or data-scope updates.
+The **Activity (Beta)** tab provides an audit log and chronological timeline of meaningful changes made to AI context, agent configurations, metadata, data connections, integrations, and deployments across your workspace.
 
-For full details on supported categories, filters, diffs, CSV exports, and visibility rules, see [Activity (Beta)](./advanced/context-history).
+![Activity Beta Audit Timeline](/img/manual/activity-timeline.png)
+
+### Key Capabilities
+
+- **Troubleshoot AI Behavior:** Trace sudden changes in query accuracy to recent modifications in prompts, few-shots, business concepts, or table scopes.
+- **Audit Deployments:** Verify what context, integrations, or data scopes changed before or after publishing a ChatApp.
+- **Governance & Compliance:** Review who made specific modifications and export full audit records to CSV.
+
+### How to Use Activity
+
+1. **Open the Activity Tab:** In **Prompt Flow**, click **Activity (Beta)** in the top tab bar (or use contextual **Activity** shortcuts found on Prompts, Few-Shots, Concepts, Memory, or Metadata pages).
+2. **Search Events:** Use the search bar to filter by entity names, keywords, or summary descriptions.
+3. **Filter by Facets:**
+   - **Category:** Narrow to *Prompts*, *Skills*, *Few-shots*, *Concepts*, *Memory*, *Semantic metadata*, *Deployments*, *Integrations*, or *Data sources*.
+   - **Entity Type:** Filter by specific objects (e.g., `prompt_task`, `table`, `concept`, `chatapp`).
+   - **Action:** Filter by *Create*, *Update*, *Delete*, *Restore*, *Enabled*, *Disabled*, or *Baseline*.
+   - **Changed By & Actor Type:** Filter by specific users, agents, background services, or system processes.
+4. **Inspect Changes (Before / After Diffs):** Click any event row to open the **Change Details** side drawer. View structured before-and-after diffs for text, lists, and JSON properties.
+5. **Set Time Range:** Filter events by preset periods (**15m**, **1h**, **1d**, **7d**, **30d**) or choose a custom calendar date range.
+6. **Export CSV:** Click **Export CSV** in the toolbar to download an `activity.csv` record (up to 10,000 events) matching your active filter criteria.
+7. **Check Activity Coverage (`?`):** Click the question mark icon in the toolbar to inspect which workspace categories are currently **Tracked**, **Partial**, or **Untracked** in your environment.
+
+For complete coverage rules, redaction policies, and advanced JSON diff comparisons, see the [Activity (Beta) Reference Guide](./advanced/context-history.md).
 
 ---
 
@@ -528,10 +699,15 @@ Here's a complete example of how Prompt Flow components work together:
 - Monitor cache hit rates to understand effectiveness
 - Clear outdated cache entries when underlying data changes
 
-### For Memory (Universal Instructions)
-- Keep instructions concise and unambiguous
-- Use version history to track changes over time
-- Document changes with meaningful change notes
+### For Memory
+- Regularly review memory entries per user or ChatApp to ensure learned facts remain accurate
+- Adjust retrieval similarity thresholds if irrelevant memories are being retrieved
+- Tune background sync schedules according to query volume and resource availability
+
+### For Jobs
+- Schedule resource-intensive indexing and shortlisting jobs during off-peak hours
+- Inspect Run Logs immediately after workspace promotions or large schema migrations to ensure vector indexing completed
+- Use the Asset Schedule Graph to check dependency chains before re-running pipelines
 
 ### For Observability
 - Review feedback regularly to identify improvement areas

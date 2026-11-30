@@ -14,8 +14,14 @@ sidebar_position: 50
 Bulk runs questions through CHATAI, waits for completion, and caches results for faster future lookups.
 
 Supports two cache modes:
-- **Full**: Caches the entire question execution (default)
-- **Partial**: Caches only up to SQL generation step (faster cache hits)
+- **Full**: Caches the entire question execution, charts, and final responses. When replayed, these display a **Cached** badge and count as **$0.00** execution cost.
+- **Partial**: Caches the schema discovery and SQL generation steps while executing queries live against current data. Faster cache hits with up-to-date rows.
+
+### Cached Query Indicator in Observability
+
+Queries answered from cache display a prominent **Cached** badge across Observability and query cost views:
+- **Zero-Cost Badge:** Full cache replays bypass LLM token costs entirely.
+- **Analytics Visibility:** Filter the Observability log to review cache hit rates and measure cost savings achieved through query caching.
 
 ---
 

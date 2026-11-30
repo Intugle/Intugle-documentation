@@ -366,6 +366,14 @@ When a dashboard is open, use **View** to review its widgets or **Edit** to arra
 
 ![A dashboard with pinned chart widgets](/img/manual/dashboard-created-current.png)
 
+#### Independent Dashboard Versions & Modification
+
+Each pinned chart, table, or KPI card creates its own independent dashboard artifact seeded from the active version in your chat session at the time you pinned it (starting at version `1` on the dashboard):
+
+- **Isolated from chat:** Modifying, undoing, redoing, or deleting the original chat session never alters widgets already pinned to a dashboard, and dashboard edits never change the source chat session.
+- **Modify & Undo/Redo on dashboards:** Dashboard owners and workspace admins can refine pinned chart and table widgets directly from the widget header (**Modify**), inspect execution steps, and **Undo / Redo** across the dashboard widget's own version history.
+- **Independent refresh:** Refreshing a pinned widget re-runs its underlying query and transformation pipeline from the dashboard widget's own saved definition.
+
 ---
 
 ## 6. Recent Sessions

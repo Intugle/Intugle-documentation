@@ -1,0 +1,9 @@
+{
+  "label": "Operations & Runbooks",
+  "position": 8,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "description": "System architecture, SKU requirements, and operational troubleshooting runbooks."
+  }
+}

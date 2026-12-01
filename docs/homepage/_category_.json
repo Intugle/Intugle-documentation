@@ -1,0 +1,9 @@
+{
+  "label": "Page 1 - Homepage",
+  "position": 3,
+  "collapsed": true,
+  "link": {
+    "type": "doc",
+    "id": "homepage"
+  }
+}

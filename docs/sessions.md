@@ -1,7 +1,7 @@
 ---
 id: sessions
 title: Page 4 — Sessions
-sidebar_position: 5
+sidebar_position: 4
 ---
 
 # Page 4 — Sessions

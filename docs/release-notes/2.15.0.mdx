@@ -21,14 +21,14 @@ Covers: API 3.28.12 · UI 3.28.13 · Agent v2 4.29.11 · Jobhandler Async 4.28.4
 Users can speak their questions instead of typing them. A mic button streams speech to text live in chat, on the home page chat, and in deployed ChatApps.
 
 * Where: Mic icon in the chat box. Admins choose the voice model in the voice model settings.
-* Docs: [Speech-to-text](../advanced/speech-to-text.md)
+* Docs: [Speech-to-text](../developers/speech-streaming.md)
 
 ### 🧩 Multiple ChatApps per workspace
 
 A workspace can now hold several ChatApps, each tracked separately across its versions. You can soft-delete ChatApps you no longer need. Memory, observability and analytics work per ChatApp, and export/import lets you pick which version to move.
 
 * Where: Deploy wizard, ChatApp list, Export/Import
-* Docs: [Import / Export](../advanced/import-export.md)
+* Docs: [Import / Export](../profile/workspace-lifecycle/import-export.md)
 
 ### 🕸️ Context Graph explorer
 
@@ -41,7 +41,7 @@ A visual canvas for exploring the context graph. Nodes show icons that match the
 One history of every change to an agent's context: instructions, memories, skills, deployment schedules, pipeline runs and scope changes. Users can see what changed and when. History and agent scope now share one view.
 
 * Where: Context management screen
-* Docs: [Context history](../advanced/context-history.md)
+* Docs: [Context history](../prompt-flow/activity.md)
 
 ### 📊 Observability dashboards & drill-down
 
@@ -66,14 +66,14 @@ Files and SQL results produced in a chat session are saved as artifacts. Users c
 New IAM with access groups and clearer policy validation messages. Agents now respect table- and document-level access, so users only get answers from data they're allowed to see.
 
 * Where: Access Control (group details tabs)
-* Docs: [Authorization](../advanced/authorization.md)
+* Docs: [Authorization](../profile/authorization.md)
 
 ### 👤 Account & workspace ownership
 
 Users can delete their own account. Admins can remove users and transfer workspace ownership to someone else. There's also a new workspace profile settings page.
 
 * Where: Account settings, Workspace settings → Profile
-* Docs: [Profile & Settings](../profile.md)
+* Docs: [Profile & Settings](../profile/index.md)
 
 ### 🧾 Show the SQL behind an answer
 
@@ -91,7 +91,7 @@ You can restore an earlier version of a skill from its history. Workspace skills
 
 Adds a classifier task, a prompt flow with a flow-chart view, and safer classifier model updates.
 
-* Docs: [Prompt flow](../prompt-flow.md)
+* Docs: [Prompt flow](../prompt-flow/index.md)
 
 ### 📢 Announcement banner
 
@@ -109,7 +109,7 @@ The Confidence evaluation task is now on by default for new setups.
 
 Each agent can have its own runtime configuration in the developer MCP.
 
-* Docs: [MCP overview](../advanced/mcp/overview.md)
+* Docs: [MCP overview](../developers/mcp/overview.md)
 
 ### Behind the scenes
 

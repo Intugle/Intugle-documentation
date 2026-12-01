@@ -1,0 +1,9 @@
+{
+  "label": "A2A (Agent-to-Agent)",
+  "position": 2,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "description": "Agent-to-Agent protocol for enabling external AI agents to communicate with Intugle."
+  }
+}

@@ -1,7 +1,7 @@
 ---
 id: tutorial
 title: Getting Started Tutorial
-sidebar_position: 7
+sidebar_position: 2
 ---
 
 # Getting Started Tutorial
@@ -363,7 +363,7 @@ Click the dashboard to open it:
 | **View / Edit** | Toggle between view and edit modes |
 | **Widgets** | Pinned charts and tables |
 
-For the complete workflow and current interface screenshots, see [Dashboards on the Homepage](./homepage#5c-dashboards).
+For the complete workflow and current interface screenshots, see [Dashboards on the Homepage](./homepage/index.md#5c-dashboards).
 
 ---
 

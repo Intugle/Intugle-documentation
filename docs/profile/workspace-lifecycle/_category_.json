@@ -1,0 +1,9 @@
+{
+  "label": "Workspace Lifecycle",
+  "position": 4,
+  "collapsed": true,
+  "link": {
+    "type": "generated-index",
+    "description": "Import, export, promotion, and rollback guidance for workspaces."
+  }
+}

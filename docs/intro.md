@@ -21,10 +21,10 @@ New to Intugle? Follow these steps to get up and running:
 |---|---|---|
 | 1 | **Log in** with your email and password (or Google/Microsoft SSO) | [app.intugle.ai](https://app.intugle.ai) |
 | 2 | **Select your workspace** or create a new one | Workspace switcher (top of page) |
-| 3 | **Connect your data** — upload files or link a database | [Data Connections](./connections) |
-| 4 | **Ask a question** about your data in plain English | Chat input on the [Homepage](./homepage) |
+| 3 | **Connect your data** — upload files or link a database | [Data Connections](./connections/index.md) |
+| 4 | **Ask a question** about your data in plain English | Chat input on the [Homepage](./homepage/index.md) |
 | 5 | **Review the AI response** — charts, tables, and insights appear inline | Chat session |
-| 6 | **Deploy an app** (optional) — publish a ChatApp, Data Product, or Dashboard for your team | Deployed Apps panel on [Homepage](./homepage) |
+| 6 | **Deploy an app** (optional) — publish a ChatApp, Data Product, or Dashboard for your team | Deployed Apps panel on [Homepage](./homepage/index.md) |
 
 ---
 
@@ -65,15 +65,15 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 
 | Page | What It Covers |
 |---|---|
-| [Page 1 — Homepage](./homepage) | The main hub — chat, workspace, multiple ChatApps, published artifacts, sessions |
-| [Page 2 — Data Connections](./connections) | Connecting and managing data sources, Knowledge Base, and Fivetran |
-| [Page 3 — New Session](./new-session) | Starting a fresh data conversation, Context Graph exploration, and Fix Me refinement |
-| [Page 4 — Sessions](./sessions) | Viewing and resuming past conversations |
-| [Page 5 — Prompt Flow & Agents](./prompt-flow) | Agent Configurator, Few-Shots, Concepts, Metadata, Cache, Memory, Jobs, Observability |
-| [Page 6 — Profile & Settings](./profile) | Managing your account, workspace IAM, access control, and compute engines |
-| [Context Graph Explorer](./advanced/context-graph) | Interactive visual explorer for domains, tables, concepts, and semantic relationships |
-| [Activity (Beta)](./advanced/context-history) | Reviewing context and configuration changes across a workspace |
-| [MCP & Connectors](./advanced/mcp/overview) | Connecting developer tools and configuring external tool permissions |
+| [Page 1 — Homepage](./homepage/index.md) | The main hub — chat, workspace, multiple ChatApps, published artifacts, sessions |
+| [Page 2 — Data Connections](./connections/index.md) | Connecting and managing data sources, Knowledge Base, and Fivetran |
+| [Page 3 — New Session](./new-session/index.md) | Starting a fresh data conversation, Context Graph exploration, and Fix Me refinement |
+| [Page 4 — Sessions](./sessions.md) | Viewing and resuming past conversations |
+| [Page 5 — Prompt Flow & Agents](./prompt-flow/index.md) | Agent Configurator, Few-Shots, Concepts, Metadata, Cache, Memory, Jobs, Observability |
+| [Page 6 — Profile & Settings](./profile/index.md) | Managing your account, workspace IAM, access control, and compute engines |
+| [Context Graph Explorer](./new-session/context-graph.md) | Interactive visual explorer for domains, tables, concepts, and semantic relationships |
+| [Activity (Beta)](./prompt-flow/activity.md) | Reviewing context and configuration changes across a workspace |
+| [MCP & Connectors](./developers/mcp/overview.md) | Connecting developer tools and configuring external tool permissions |
 
 ---
 

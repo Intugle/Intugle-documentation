@@ -374,6 +374,17 @@ Each pinned chart, table, or KPI card creates its own independent dashboard arti
 - **Modify & Undo/Redo on dashboards:** Dashboard owners and workspace admins can refine pinned chart and table widgets directly from the widget header (**Modify**), inspect execution steps, and **Undo / Redo** across the dashboard widget's own version history.
 - **Independent refresh:** Refreshing a pinned widget re-runs its underlying query and transformation pipeline from the dashboard widget's own saved definition.
 
+#### Viewer-Scoped Data Access & Refresh Controls
+
+When Viewer-Context Data Access is enabled in your workspace, each dashboard widget renders dynamically under the viewer's own IAM permissions:
+
+- **Per-viewer data isolation:** Chart and table queries evaluate the viewing user's column and row-level policies rather than sharing a single author snapshot. Viewers with identical effective access share cached renders automatically.
+- **Access Context selector:** If you belong to one or more IAM groups, use the **Access context** selector in the dashboard header (or ChatApp board header) to switch between **Personal access** and any of your assigned groups.
+- **Refresh All & per-widget Refresh:** Use **Refresh All** in the dashboard header or the refresh icon on an individual widget to re-run queries from the underlying data source without altering widget version history. While your own widget refreshes, your previous view stays visible with a **Refreshing…** indicator.
+- **Permission states:** Widgets referencing data assets you cannot access display a lock notice without exposing data; transient execution errors show a **Retry** button.
+
+See [Viewer-Scoped Dashboard Data Access](../developers/dashboard-viewer-rls.md) for full details.
+
 ---
 
 ## 6. Recent Sessions

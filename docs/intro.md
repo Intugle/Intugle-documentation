@@ -73,6 +73,7 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 | [Page 6 — Profile & Settings](./profile/index.md) | Managing your account, workspace IAM, access control, and compute engines |
 | [Context Graph Explorer](./new-session/context-graph.md) | Interactive visual explorer for domains, tables, concepts, and semantic relationships |
 | [Activity (Beta)](./prompt-flow/activity.md) | Reviewing context and configuration changes across a workspace |
+| [Viewer-Scoped Dashboard Data Access](./developers/dashboard-viewer-rls.md) | Per-viewer row/column access, group switching, and isolated dashboard refresh |
 | [MCP & Connectors](./developers/mcp/overview.md) | Connecting developer tools and configuring external tool permissions |
 
 ---

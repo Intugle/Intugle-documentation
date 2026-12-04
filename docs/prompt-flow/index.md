@@ -1,10 +1,10 @@
 ---
 id: prompt-flow
-title: Page 5 — Prompt Flow & Agents
+title: Prompt Flow
 sidebar_position: 1
 ---
 
-# Page 5 — Prompt Flow & Agents
+# Prompt Flow
 
 The **Prompt Flow** page is the control center for customizing how Intugle's AI agents think, reason, and respond to your questions. This is where you fine-tune the AI to understand your specific business context, terminology, and data.
 
@@ -623,27 +623,93 @@ The **Activity (Beta)** tab provides an audit log and chronological timeline of 
 
 ![Activity Beta Audit Timeline](/img/manual/activity-timeline.png)
 
+:::note Beta feature
+Activity is currently labeled **Beta** and may not be enabled in every deployment.
+:::
+
+:::info Activity vs. Observability
+- **Activity** records **configuration and context changes** (what was edited, added, removed, enabled, or deployed).
+- **Observability** records **AI queries, responses, feedback, errors, and performance** (how the AI answered user questions).
+:::
+
 ### Key Capabilities
 
 - **Troubleshoot AI Behavior:** Trace sudden changes in query accuracy to recent modifications in prompts, few-shots, business concepts, or table scopes.
 - **Audit Deployments:** Verify what context, integrations, or data scopes changed before or after publishing a ChatApp.
 - **Governance & Compliance:** Review who made specific modifications and export full audit records to CSV.
 
-### How to Use Activity
+### Accessing Activity
 
-1. **Open the Activity Tab:** In **Prompt Flow**, click **Activity (Beta)** in the top tab bar (or use contextual **Activity** shortcuts found on Prompts, Few-Shots, Concepts, Memory, or Metadata pages).
-2. **Search Events:** Use the search bar to filter by entity names, keywords, or summary descriptions.
-3. **Filter by Facets:**
-   - **Category:** Narrow to *Prompts*, *Skills*, *Few-shots*, *Concepts*, *Memory*, *Semantic metadata*, *Deployments*, *Integrations*, or *Data sources*.
-   - **Entity Type:** Filter by specific objects (e.g., `prompt_task`, `table`, `concept`, `chatapp`).
-   - **Action:** Filter by *Create*, *Update*, *Delete*, *Restore*, *Enabled*, *Disabled*, or *Baseline*.
-   - **Changed By & Actor Type:** Filter by specific users, agents, background services, or system processes.
-4. **Inspect Changes (Before / After Diffs):** Click any event row to open the **Change Details** side drawer. View structured before-and-after diffs for text, lists, and JSON properties.
-5. **Set Time Range:** Filter events by preset periods (**15m**, **1h**, **1d**, **7d**, **30d**) or choose a custom calendar date range.
-6. **Export CSV:** Click **Export CSV** in the toolbar to download an `activity.csv` record (up to 10,000 events) matching your active filter criteria.
-7. **Check Activity Coverage (`?`):** Click the question mark icon in the toolbar to inspect which workspace categories are currently **Tracked**, **Partial**, or **Untracked** in your environment.
+You can open Activity in two ways:
+1. **From Prompt Flow:** Open **Prompt Flow** in the left navigation and select the **Activity (Beta)** tab.
+2. **From contextual shortcuts:** Supported areas (Prompts, Few-Shots, Concepts, Memory, Metadata) include an **Activity** shortcut that opens Activity pre-filtered to that item.
 
-For complete coverage rules, redaction policies, and advanced JSON diff comparisons, see the [Activity (Beta) Reference Guide](./activity.md).
+### What Activity Tracks
+
+Activity focuses on meaningful changes to workspace configuration, AI context, data setup, and deployments:
+
+| Category | Examples of changes tracked |
+|---|---|
+| **Prompts** | Prompt edits and restores, test cases, custom model settings, agent preferences and configuration |
+| **Skills** | Workspace version saves, skill restores, enablement changes |
+| **Few-shots** | Create, edit, delete, bulk deletion, restore, agent-submitted examples |
+| **Concepts** | Create, edit, delete, restore, agent-submitted concepts |
+| **Instructions** | Use-case summary updates and restores |
+| **Semantic metadata** | Table and column metadata, chat enablement, calculated fields, relationships, semantic-layer restores, completion summaries |
+| **Data products** | Product creation and updates, SQL edits, names and formats, refresh modes, schedules |
+| **Documents** | Upload and delete, metadata and rename, processing/OCR settings, generated summaries, resets |
+| **Memory** | Workspace, ChatApp, and user memory configuration; universal instructions; schedules; import confirmation |
+| **Cached questions** | Create and delete, status updates, bulk changes |
+| **Integrations** | MCP connector changes, MCP tool permissions, credential-rotation metadata |
+| **Deployments** | ChatApp context, content, agent, tool, integration, data, and memory scopes; create, redeploy, revert, disable, enable, and import baseline |
+| **Data sources** | Source-table selection, creation, and deletion; connection changes; Fivetran setup and table selection |
+| **Workspace settings** | Data and agent scope, response structure, glossary, document instructions, retrieval, database summary, web/chat domains |
+
+- **Operational output is intentionally excluded:** job runs, query outputs, vector internals, and execution logs are tracked in Observability and Jobs, not Activity.
+- **No-op saves do not create events:** saving without a meaningful change does not create a context event.
+
+### Understanding Coverage
+
+Click the **Activity coverage** help icon (`?`) in the toolbar to view what is tracked in your current deployment:
+
+![Activity coverage dialog showing Tracked, Partial, and Untracked areas](/img/manual/activity-coverage.png)
+
+- **Tracked:** The listed areas are recorded in the current deployment.
+- **Partial:** Some, but not all, related areas are recorded.
+- **Untracked:** The category is not recorded in the current deployment.
+
+### Using the Activity Interface
+
+#### Toolbar & Filters
+
+| Control | What It Does |
+|---|---|
+| **Show / Hide filters** | Toggles the filter sidebar and displays the active-filter count. |
+| **Search** | Searches event names and summaries. Results update as you type. |
+| **Refresh** | Reloads the timeline with the latest events. |
+| **Export CSV** | Downloads matching events as `activity.csv` (up to 10,000 events). |
+| **Time range** | Presets from **15m** to **90 days**, plus **Custom** date/time ranges. |
+| **Coverage (`?`)** | Opens the Activity coverage dialog. |
+
+Filter by **Category**, **Entity type**, **Action** (*Create*, *Update*, *Delete*, *Restore*, *Enabled*, *Disabled*, *Baseline*), **Changed by**, and **Actor type** (*User*, *Agent*, *Service*, *System*).
+
+#### Reviewing Changes (Diff Drawer)
+
+Click any row in the timeline to open the **Change details** side drawer:
+- **Simple values:** Shown as `before → after`.
+- **Lists:** Highlights additions and removals.
+- **Long text & prompts:** Displayed as an inline text diff.
+- **Structured objects:** Formatted views for deployment scopes, data scopes, agent scopes, MCP permissions, and memory records.
+- **JSON comparison:** Click **View complete JSON comparison** to inspect raw recorded diffs.
+
+:::note Read-only
+Activity is strictly an audit log. To revert a change, restore or edit the configuration in the original tool. When restored, a **Restore** event is logged in Activity.
+:::
+
+#### Privacy & Automatic Redaction
+
+- Sensitive credentials, API keys, passwords, tokens, OAuth payloads, and connection strings are automatically redacted from both the UI and CSV exports.
+- Personal memory and preferences are visible only to the affected user and workspace administrators.
 
 ---
 

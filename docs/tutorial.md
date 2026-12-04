@@ -21,12 +21,14 @@ This tutorial takes approximately **10-15 minutes** to complete.
 | 1 | Create a new workspace | 2 min |
 | 2 | Add a data connection | 2 min |
 | 3 | Upload sample data | 3 min |
-| 4 | Generate the Semantic Data Graph | 5 min |
-| 5 | Ask your first question | 2 min |
-| 6 | Create a Dashboard | 3 min |
-| 7 | Create a Data Product | 3 min |
-| 8 | View Deployed Apps | 2 min |
-| 9 | Configure ChatApp Settings | 3 min |
+| 4 | Configure your dataset | 3 min |
+| 5 | Generate the Semantic Data Graph | 5 min |
+| 6 | Ask your first question | 2 min |
+| 7 | Create a dashboard | 3 min |
+| 8 | Create a Data Product | 3 min |
+| 9 | Deploy a ChatApp | 3 min |
+| 10 | View your published ChatApp | 2 min |
+| 11 | Configure ChatApp settings | 3 min |
 
 ---
 
@@ -237,6 +239,10 @@ When you open the Agents Service page, you'll see the **Semantic Data Graph agen
 
 ![Semantic Data Graph agent overview](/img/manual/sdg-full-progress.png)
 
+After the graph is generated, you can inspect the selected table, its data-quality metrics, schema, lineage, and scheduling controls while continuing the conversation from the same workspace.
+
+![Generated Semantic Data Graph workspace showing table overview, schema, data quality, and New Session chat controls](/img/manual/new-session-semantic-graph-current.png)
+
 ### Pipeline Steps
 
 The agent walks you through these steps:
@@ -369,64 +375,47 @@ For the complete workflow and current interface screenshots, see [Dashboards on 
 
 ## Step 8: Create a Data Product
 
-**Data Products** are curated, enriched datasets produced by joining, transforming, and calculating metrics across multiple tables. You can create Data Products through conversational AI in chat or from the Semantic Data Graph.
+**Data Products** are structured, reusable data outputs created from your workspace data. They are separate from ChatApps and are created in chat, not with the ChatApp Deploy button.
 
-### 8.1 In-Chat Data Product Creation (GenUI Workflow)
+1. In a chat session, ask the AI to create a structured output. For example:
 
-You can ask the AI agent to build a Data Product directly from any chat session:
-
-1. **Ask in Chat:** Type a prompt such as:
-   ```
+   ```text
    Create a Data Product named Customer_360 joining customers, orders, and support_tickets
    ```
-2. **Review the Plan:** The agent generates an interactive **Data Product Card** with three tabs:
-   - **Plan:** Outlines the grain, required source tables, and business logic.
-   - **Code:** Displays the generated analytical SQL transformation query. You can inspect and edit the query directly.
-   - **Results:** Displays a live tabular preview of the output dataset.
-3. **Interactive Review Interrupts:**
-   - **Attribute Selection:** Choose which columns to include or exclude from each source table.
-   - **Aggregations & Calculated Fields:** Define calculated metrics (such as `Total Spend = SUM(order_amount)` or `Avg Ticket Duration`).
-   - **Join Verification:** Confirm or modify the primary/foreign join keys.
-4. **Publish in Chat:** Click **Publish** inside the chat tool card. The dataset is materialized and published as an active Data Product in your workspace.
+
+2. Review the generated **Data Product Card**:
+   - **Plan:** Output grain, source tables, and business logic.
+   - **Code:** Generated transformation SQL, which you can inspect and edit.
+   - **Results:** A preview of the output dataset.
+3. Use the review controls to select attributes, define calculated fields, and confirm join keys.
+4. Click **Publish** in the Data Product card to materialize the output in your workspace.
+
+![Data Product creation card in chat](/img/manual/data-product-creation.png)
+
+Find the published product in **Home → Deployed Apps → Data Products**.
 
 ---
 
-### 8.2 Publish via Deployment Wizard
+## Step 9: Deploy a ChatApp (Optional)
 
-You can also deploy full workspace pipelines from the **Agents Service** page:
+After validating your questions and data context, publish a **ChatApp** so other users can ask questions without opening the full Intugle workspace.
 
-| Step | Description |
-|------|-------------|
-| **Table Selection** | Choose which tables to include |
-| **Business Context** | Set industry vertical and domains |
-| **Data Profiling** | Analyze data types and quality |
-| **Business Glossary** | Generate business term definitions |
-| **Relationship Identification** | Find primary/foreign keys |
-| **Domain Classification** | Organize tables into business domains |
+1. Open **New Session** from the application sidebar.
+2. Click **Deploy** in the chat toolbar.
+3. Choose **Create new ChatApp**.
+4. Review **Data Scope**, **Agent Scope**, **Fewshots Scope**, and **Concepts Scope**.
+5. Complete **Semantic Changes**, **Dashboards Scope**, **Serving Options**, and **Scheduling** as needed.
+6. Review **Config Summary** and publish the ChatApp.
 
-![Data Product creation](/img/manual/data-product-creation.png)
+![Deploy Assistant Data Scope step](/img/manual/new-session-deploy-data-scope-current.png)
 
-### 8.2 Deploy the Data Product
-
-Click the **Deploy** button to publish your Data Product. The deploy wizard walks you through:
-
-| Step | Description |
-|------|-------------|
-| **Data Scope** | Select which tables to include |
-| **Agent Scope** | Choose which AI agents to enable |
-| **Fewshots Scope** | Include example Q&A pairs |
-| **Concepts Scope** | Include business glossary terms |
-| **Dashboards Scope** | Include related dashboards |
-| **Serving Options** | Configure API access |
-| **Schema Copy** | Create isolated data copy |
-
-![Deploy success](/img/manual/deploy-success.png)
+For the complete deployment guide, including updating an existing ChatApp, see [Deploy a ChatApp](./new-session/deploy-chatapp.md).
 
 ---
 
-## Step 9: View Deployed Apps
+## Step 10: View Your Published ChatApp
 
-**Deployed Apps** are the published, production-ready applications you create from your workspace.
+Use the **Deployed Apps** area on Home to find and manage published items. After Step 8, use the **ChatApps** filter to find the ChatApp you published.
 
 ### 9.1 Access Deployed Apps
 
@@ -481,7 +470,7 @@ The AI processes your question and returns a comprehensive response:
 
 ---
 
-## Step 10: Configure ChatApp Settings
+## Step 11: Configure ChatApp Settings
 
 Administrators can customize the ChatApp appearance and behavior.
 
@@ -628,8 +617,9 @@ In this tutorial, you learned how to:
 4. **Generate the Semantic Data Graph** — automatically map your data
 5. **Ask questions** — query your data in plain English
 6. **Create a Dashboard** — pin charts to visual dashboards
-7. **Create a Data Product** — deploy structured data pipelines
-8. **View Deployed Apps** — access ChatApps, Data Products, and Dashboards
-9. **Configure ChatApp Settings** — customize themes, fonts, logos, and avatars
+7. **Create a Data Product** — publish a structured output from a chat Data Product card
+8. **Deploy a ChatApp** — publish a conversational experience for other users
+9. **View Your Published ChatApp** — find it from Home → Deployed Apps → ChatApps
+10. **Configure ChatApp Settings** — customize themes, fonts, logos, and avatars
 
 You're now ready to explore the full power of Intugle!

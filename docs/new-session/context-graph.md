@@ -17,7 +17,7 @@ The **Context Graph Explorer** is an interactive, visual canvas that maps the en
 
 ## Accessing the Context Graph
 
-1. In the left navigation, click **Agents Service** (the agent icon).
+1. In the left navigation, click **New Session** to open the Agents Service workspace.
 2. Look at the top-right header of the canvas. Under **Graph type**, choose:
    - **Context Graph:** The multi-layered semantic knowledge graph showing all catalog entities, icons, and relationships.
    - **Legacy:** The traditional table-and-column ERD view.

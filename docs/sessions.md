@@ -1,10 +1,10 @@
 ---
 id: sessions
-title: Page 4 — Sessions
+title: Sessions
 sidebar_position: 4
 ---
 
-# Page 4 — Sessions
+# Sessions
 
 The **Sessions** panel shows all your past AI conversations. It opens as an overlay from the sidebar — click the **chat bubble icon** in the left sidebar to open it from anywhere in the app.
 

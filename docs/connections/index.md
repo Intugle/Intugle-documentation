@@ -1,10 +1,10 @@
 ---
 id: connections
-title: Page 2 — Data Connections
+title: Data Connections
 sidebar_position: 1
 ---
 
-# Page 2 — Data Connections
+# Data Connections
 
 The **Data Connections** page is where you connect Intugle to your data sources. Once connected, your data becomes available to the AI for querying, building apps, and creating data products.
 

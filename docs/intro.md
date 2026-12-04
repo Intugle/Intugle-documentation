@@ -24,7 +24,7 @@ New to Intugle? Follow these steps to get up and running:
 | 3 | **Connect your data** — upload files or link a database | [Data Connections](./connections/index.md) |
 | 4 | **Ask a question** about your data in plain English | Chat input on the [Homepage](./homepage/index.md) |
 | 5 | **Review the AI response** — charts, tables, and insights appear inline | Chat session |
-| 6 | **Deploy an app** (optional) — publish a ChatApp, Data Product, or Dashboard for your team | Deployed Apps panel on [Homepage](./homepage/index.md) |
+| 6 | **Deploy a ChatApp** (optional) — publish a conversational experience for your team | [New Session → Deploy a ChatApp](./new-session/deploy-chatapp.md) |
 
 ---
 
@@ -53,7 +53,7 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 |---|---|
 | **Ask questions** | Type any question about your data and get instant AI-generated answers |
 | **Deploy ChatApps** | Build conversational AI apps for your team or customers |
-| **Create Data Products** | Build and run structured data pipelines in chat or via the deploy wizard |
+| **Create Data Products** | Build and publish structured data outputs through the [Data Product tutorial step](./tutorial.md#step-8-create-a-data-product) |
 | **Build Dashboards** | Visualise your data with charts and metrics |
 | **Connect Data Sources** | Link databases, files, APIs, Knowledge Bases, and cloud storage |
 | **Configure Agents & MCP** | Customise prompts, author skills, connect MCP tools, and configure dev agents |
@@ -61,19 +61,18 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 
 ---
 
-## Manual Structure
+## Find Your Task
 
-| Page | What It Covers |
+| If you need to... | Start here |
 |---|---|
-| [Page 1 — Homepage](./homepage/index.md) | The main hub — chat, workspace, multiple ChatApps, published artifacts, sessions |
-| [Page 2 — Data Connections](./connections/index.md) | Connecting and managing data sources, Knowledge Base, and Fivetran |
-| [Page 3 — New Session](./new-session/index.md) | Starting a fresh data conversation, Context Graph exploration, and Fix Me refinement |
-| [Page 4 — Sessions](./sessions.md) | Viewing and resuming past conversations |
-| [Page 5 — Prompt Flow & Agents](./prompt-flow/index.md) | Agent Configurator, Few-Shots, Concepts, Metadata, Cache, Memory, Jobs, Observability |
-| [Page 6 — Profile & Settings](./profile/index.md) | Managing your account, workspace IAM, access control, and compute engines |
-| [Context Graph Explorer](./new-session/context-graph.md) | Interactive visual explorer for domains, tables, concepts, and semantic relationships |
-| [Activity (Beta)](./prompt-flow/activity.md) | Reviewing context and configuration changes across a workspace |
-| [MCP & Connectors](./developers/mcp/overview.md) | Connecting developer tools and configuring external tool permissions |
+| Choose, create, govern, or promote a workspace | [Workspace](./workspace/index.md) |
+| Ask a quick question or browse published apps | [Home](./homepage/index.md) |
+| Connect databases, files, or knowledge sources | [Data Connections](./connections/index.md) |
+| Analyze data, control agents and scope, or deploy an app | [New Session](./new-session/index.md) |
+| Resume or organize a prior conversation | [Sessions](./sessions.md) |
+| Tune agent behavior and workspace AI context | [Prompt Flow](./prompt-flow/index.md) |
+| Manage your personal account | [Profile](./profile/index.md) |
+| Integrate Intugle with another application or AI tool | [Developer & APIs](./developers/index.md) |
 
 ---
 

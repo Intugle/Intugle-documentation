@@ -1,10 +1,10 @@
 ---
 id: homepage
-title: Page 1 — Homepage
+title: Home
 sidebar_position: 1
 ---
 
-# Page 1 — Homepage
+# Home
 
 The **Homepage** is the central hub of Intugle. It is the first screen you see after logging in. From here you can ask questions about your data, browse your deployed apps, and review past conversations.
 
@@ -42,45 +42,12 @@ The sidebar icons do not have text labels by default. Click the **`>`** arrow at
 
 ## 2. Workspace Switcher
 
-![Workspace switcher](/img/manual/01_home_topbar.png)
-
-At the top-centre of the page you will see a pill-shaped button:
-
-```
-✦  Kritika Agrawal  ›  B2B Technology  ∨
-```
-
-- **Kritika Agrawal** — the logged-in user
-- **B2B Technology** — the currently active **Workspace**
-
-A workspace groups together all the data sources, agents, apps, and sessions for a specific project or team. Click this button to switch between workspaces or create a new one.
-
-### Workspace Dropdown
+The top navigation header displays your active **Workspace** (e.g., `✦ Kritika Agrawal › B2B Technology ∨`). A workspace groups together all data connections, semantic layers, AI agents, deployed apps, and chat sessions for a specific project or business domain.
 
 ![Workspace dropdown showing all workspaces and Create Workspace](/img/manual/01_home_workspace_dropdown.png)
 
-Clicking the workspace switcher button opens a dropdown with:
-
-| Element | Description |
-|---|---|
-| **Search workspaces...** | Type to filter your workspace list by name |
-| **Your workspaces list** | All workspaces you have access to — click any to switch |
-| **✓ (tick)** | Indicates the currently active workspace |
-| **+ Create Workspace** | Creates a brand new workspace from scratch |
-
-### How to Switch Workspaces
-
-1. Click the **workspace switcher** pill button at the top
-2. The dropdown appears showing all available workspaces
-3. Click the workspace you want to switch to
-4. The page reloads with that workspace's data, apps, and sessions
-
-### How to Create a New Workspace
-
-1. Click the **workspace switcher** pill button
-2. Click **+ Create Workspace** at the bottom of the dropdown
-3. Enter a name for your new workspace
-4. The new workspace is created and you are switched to it automatically
+- Click the dropdown to search accessible workspaces, switch environments, or launch **+ Create Workspace**.
+- For full details on workspace tenant architecture, lifecycle promotion, and import/export, see the dedicated **[Workspace Guide](../workspace/index.md)**.
 
 ---
 
@@ -98,6 +65,10 @@ At the top-center of the homepage is the quick search bar: **"Search pages, sess
 
 The large text box in the centre of the page is the core feature of the Homepage. Type any question about your business data here and Intugle will answer it using AI.
 
+:::tip Quick Chat vs. Agents Service Studio
+The Homepage chat is optimized for quick, ad-hoc natural language data lookups. For advanced analysis with the split-screen **Context Graph Explorer**, granular data filtering, and the **Deploy** button to create or update a ChatApp, use **[New Session: Agents Service Workspace](../new-session/index.md)**.
+:::
+
 ![Chat input area](/img/manual/01_home_chat.png)
 
 ### 3a. Typing a Question
@@ -109,91 +80,11 @@ The large text box in the centre of the page is the core feature of the Homepage
   - *"Summarise customer feedback from the last 30 days."*
 - Press **Enter** or click the **↑ send button** on the right to submit
 
-### 3b. Guided Prompts — Press `/` for Query Templates
+### Chat Controls and Data Sources
 
-Press **`/`** (forward slash) in the chat input to open the **Guided Prompts** menu — a collection of pre-built query templates for common data tasks.
+The same toolbar controls are available in both Homepage Chat and New Session. For the authoritative guide to **Agents**, **Scope**, `@` references, guided prompts, attachments, and voice input, see [New Session > Chat Controls](../new-session/chat-controls.md).
 
-![Guided Prompts menu](/img/manual/slash-suggestions.png)
-
-#### Available Guided Prompts
-
-| Prompt | What It Does |
-|---|---|
-| **Relationships Discovery** | Identify Primary Key and Foreign Key relationships between tables |
-| **Column Discovery** | Show all columns for specified tables |
-| **Show Business Glossary** | Display business glossary definitions for a table |
-| **Update Business Glossary** | Regenerate and update glossary definitions |
-| **Data Quality** | Show completeness and uniqueness metrics for tables |
-
-#### How to Use Guided Prompts
-
-1. Type **`/`** in the chat input
-2. The Guided Prompts menu appears with "Select a prompt template"
-3. Use **↑↓ arrow keys** to navigate or type to search
-4. Press **Enter** to select a prompt
-5. The template fills into the chat with **placeholders** like `[table_name1]`
-
-![Selected Guided Prompt with placeholders](/img/manual/slash-selected-prompt.png)
-
-6. Click on the **placeholder tags** (e.g., `[table_name1]`) to select your actual tables
-7. Press **Enter** or click **↑ send** to run the query
-
-### 3c. Reference Data With @
-
-Type **`@`** anywhere in your question to open a picker and select a specific data table or file. This tells the AI exactly which dataset to use.
-
-**Example:**
-```
-@Customer_360 how many customers churned this quarter?
-```
-
-### 3d. Attach a File
-
-Click the **paperclip icon** (left of the toolbar) to upload a file — such as a CSV, PDF, or document — and include it as context for your question.
-
-### 3e. Agents Button
-
-![Agents dropdown](/img/manual/01_home_agents_dropdown.png)
-
-The **Agents** button shows which AI agents are currently active for your query. Agents are grouped into four categories:
-
-| Category | Agents |
-|---|---|
-| **Semantic Data Graph** | Metadata Exploration, Link Discovery |
-| **Structured Data** | Data Transformation, Data Analysis |
-| **Unstructured Data** | Web Search |
-| **Document Search** | *(available based on plan)* |
-
-- Click the button to open the **Select Agents** panel
-- Toggle individual agents **on (blue tick) or off** to control what types of analysis the AI performs
-- Click **Apply** to confirm, or **Reset** to restore defaults
-
-> **Example:** Turn off *Web Search* to ensure the AI only uses your internal data.
-
-### 3e. Scope Button
-
-![Scope dropdown](/img/manual/01_home_scope_dropdown.png)
-
-The **Scope** button lets you **limit which data the AI can access** for your query. This is useful when you want to focus on a specific domain or subset of data.
-
-Scope can be filtered by:
-
-| Tab | Description |
-|---|---|
-| **Domains** | Business domains such as Marketing, Sales, Products, Support, Customer |
-| **Tables** | Individual data tables |
-| **Apps** | Specific deployed apps |
-| **Tags** | Custom tags applied to data |
-
-- Check the domains or tables you want to include
-- Click **Apply** to activate the scope
-- Click **Select All** to include everything, or **Reset** to clear filters
-
-### 3f. Voice Input
-
-The **microphone icon** on the right of the toolbar allows you to speak your question instead of typing. If the icon is greyed out, grant microphone permission in your browser settings.
-
-### 3g. Data Sources Bar
+At the bottom of the chat box:
 
 At the bottom of the chat box:
 
@@ -311,6 +202,8 @@ Clicking **Edit** on a ChatApp card launches the visual customizer:
 ### 5b. Data Products
 
 ![Data Products tab](/img/manual/01_home_data_products.png)
+
+To create a Data Product in chat, see [Step 8: Create a Data Product](../tutorial.md#step-8-create-a-data-product).
 
 | Field | Description |
 |---|---|

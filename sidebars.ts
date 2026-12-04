@@ -52,6 +52,11 @@ const sidebars: SidebarsConfig = {
           ],
         },
         {
+          type: 'doc',
+          id: 'workspace/sandbox-storage',
+          label: 'Sandbox & Storage',
+        },
+        {
           type: 'category',
           label: 'Workspace Lifecycle',
           collapsed: true,

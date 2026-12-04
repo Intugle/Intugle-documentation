@@ -65,7 +65,7 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 
 | If you need to... | Start here |
 |---|---|
-| Choose, create, govern, or promote a workspace | [Workspace](./workspace/index.md) |
+| Choose, create, govern, configure [Sandbox & Storage](./workspace/sandbox-storage.md), or promote a workspace | [Workspace](./workspace/index.md) |
 | Ask a quick question or browse published apps | [Home](./homepage/index.md) |
 | Connect databases, files, or knowledge sources | [Data Connections](./connections/index.md) |
 | Analyze data, control agents and scope, or deploy an app | [New Session](./new-session/index.md) |

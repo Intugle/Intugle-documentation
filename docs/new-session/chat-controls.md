@@ -23,6 +23,10 @@ The **Agents** button shows the active specialist count, such as `6/10`. Open it
 
 Turn off specialists that do not apply to the question. For example, disable **Web Search** when an answer must use only internal data. Click **Apply** to use your selection for the session or **Reset** to restore workspace defaults.
 
+### Data Exploration & Code Execution
+
+Explicitly select the **Python Code** tool to execute data analysis code with **Data Exploration**; `Python Code` is excluded from default tools and only runs when explicitly selected (selecting it also enables workspace file access). Runs that only generate SQL/tables or use workspace file tools without **Python Code** do not start a sandbox, while requests with charts enabled in response structure prestart the shared sandbox for chart generation.
+
 ## Data (Scope)
 
 The current application labels this control **Data**. It limits the data assets available to the active agents. Use it to avoid unrelated tables, improve grounding, and keep analysis focused.

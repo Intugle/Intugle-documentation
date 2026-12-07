@@ -120,11 +120,27 @@ Resetting `storage_type` to `app_nfs` clears cloud export settings and removes t
 It does not create a second NFS copy.
 The system does not delete old cloud export snapshots when the export location changes or is reset.
 
-### Preview Limitations and Privacy
+### Preview Limitations
 
 This preview synchronizes snapshots that already exist when the export location changes.
-Continuous synchronization after cached question edits is a separate release step.
+It also copies snapshots after cached question creation and updates.
 Setting export storage alone does not enable cross-environment artifact transfer through workspace ZIP import.
+
+### Cached Question Changes
+
+After a cached question save, Intugle copies its active snapshot to cloud export storage in the background.
+The save response does not wait for this copy.
+The copy preserves empty snapshots and removes export files that are no longer in the active snapshot.
+Export write failures produce a warning in service logs and do not fail the cached question save.
+After correcting a storage problem, save the question again to request another copy.
+
+Disabling a cached question keeps its snapshots in both storage locations.
+Deleting a question removes its active and export snapshots.
+Bulk delete and delete-all use the same cleanup behavior.
+Export deletion is best effort: if cloud storage is unavailable, an administrator may need to remove remaining files there.
+Workspaces with export storage set to `app_nfs` create no additional NFS copies.
+
+### Privacy
 
 Export SAS tokens are stored in a separate Vault secret.
 Runtime settings responses contain metadata and `has_sas_token`, not the token value.

@@ -75,6 +75,72 @@ When you change the **Artifact Storage** type (for example, `app_nfs` → `adls_
 
 If your platform administrator has set the global default storage to **Azure Blob Storage** or **ADLS Gen2**, you will be prompted to enter and test Azure storage credentials directly inside the **Create Workspace** dialog, the workspace selector page (`/select-workspace`), and the **Import Workspace** wizard.
 
+## Cached Question Export Storage (API Preview)
+
+This preview provides a separate cloud storage location for cached question snapshots.
+It does not change active artifact storage or the sandbox backend.
+Workspace administrators and platform administrators can configure it through the API.
+The Export Storage card and cross-environment artifact import workflow are not included in this preview.
+
+### Configure Export Storage
+
+1. Read `GET /api/v3/subscriptions/{subscription_id}/runtime-settings`.
+2. Choose `azure_blob` or `adls_gen2` for export storage.
+3. Use a container or base prefix that does not overlap active storage.
+4. Test the connection with `POST /api/v3/subscriptions/runtime-settings/test-connection` and `purpose="export"`.
+5. Save the location with `PUT /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage`.
+
+The save request uses `storage_type`, `azure_account_name`, `azure_container_name`,
+`azure_base_prefix`, `azure_endpoint_suffix`, and `azure_sas_token`.
+Use the SAS permissions listed above.
+When both locations use Azure, equal or parent/child prefixes in the same account and container return HTTP `422`.
+For example, use active prefix `workspace-data/team-a` and export prefix `exports/team-a`.
+
+Create and import requests can include optional `export_artifact_storage` credentials.
+Its fields are `storage_type`, `account_name`, `container_name`, `base_prefix`, `endpoint_suffix`, and `sas_token`.
+If you omit this section, the new workspace uses `app_nfs` for export storage.
+The platform export default does not make these credentials mandatory.
+
+### Monitor and Retry Synchronization
+
+Saving a different cloud export location starts a background synchronization run when cached questions exist.
+The worker copies existing snapshots without moving or deleting active artifacts.
+Read `export_storage.export_sync` in runtime settings for the latest status and progress counts.
+Runs finish with `COMPLETED`, `PARTIAL_SUCCESS`, or `ERROR`.
+Failed questions do not stop successful questions from copying.
+
+Export storage changes and duplicate retries return HTTP `409` while a synchronization run is `OPEN` or `RUNNING`.
+After correcting the storage problem, request
+`POST /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage/sync/retry`.
+The retry copies failed questions only.
+If scheduling or storage configuration failed before questions were processed, the retry repeats the previous scope.
+
+Replacing only the SAS token at the same location does not start synchronization.
+Resetting `storage_type` to `app_nfs` clears cloud export settings and removes the export secret.
+It does not create a second NFS copy.
+The system does not delete old cloud export snapshots when the export location changes or is reset.
+
+### Preview Limitations and Privacy
+
+This preview synchronizes snapshots that already exist when the export location changes.
+Continuous synchronization after cached question edits is a separate release step.
+Setting export storage alone does not enable cross-environment artifact transfer through workspace ZIP import.
+
+Export SAS tokens are stored in a separate Vault secret.
+Runtime settings responses contain metadata and `has_sas_token`, not the token value.
+Keep request bodies and credentials out of shared logs and screenshots.
+The default worker limit is four simultaneous question copies.
+Operators can configure `CACHE_ARTIFACTS_COPY_CONCURRENCY` within a limit of one to eight tasks.
+
+### Export Storage FAQ
+
+- **Does export storage require OpenShell?**
+  No. Export storage is separate from active storage and is not mounted into the sandbox.
+- **Does saving export storage move active files?**
+  No. It copies cached question snapshots to the export location.
+- **Can I edit export storage during synchronization?**
+  No. Wait for the run to finish before changing the location or credentials.
+
 :::info Security & Privacy
 - Azure SAS tokens are stored exclusively in **HashiCorp Vault**. They are never stored in the application database, never returned by API read endpoints, and never included in Workspace Export `.zip` archives.
 :::

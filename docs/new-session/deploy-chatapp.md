@@ -60,4 +60,4 @@ From the ChatApp card, you can:
 - Review deployment history and revert to an earlier version where available.
 - Embed the ChatApp into an external website using [Embed a ChatApp](../homepage/embed-chatapp.md).
 
-Use [Prompt Flow → Activity (Beta)](../prompt-flow/index.md#tab-9--activity-beta) to review changes to deployment configuration and scope.
+Use [Context Flow → Activity (Beta)](../context-flow/index.md#tab-9--activity-beta) to review changes to deployment configuration and scope.

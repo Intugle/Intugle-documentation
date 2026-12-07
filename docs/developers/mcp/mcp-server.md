@@ -29,7 +29,7 @@ To connect your local AI development environment (Cursor, Claude Desktop) to you
 
 ![Developer MCP Server Configuration](/img/manual/developer-mcp-server.png)
 
-1. Navigate to **Prompt Flow** → **Agent Configurator** → **MCP Server**.
+1. Navigate to **Context Flow** → **Agent Configurator** → **MCP Server**.
 2. **Exposed Dev Agents:** View and select which agents and tools are exposed to your local client (such as *Data Analysis*, *Metadata Exploration*, or connected external tools).
 3. **Copy MCP URL:** Copy your workspace MCP endpoint (e.g., `https://dev.intugle.ai/mcp`).
 4. **Generate / Copy API Key:** Click **Generate API Key** (Workspace Administrator required). Copy the bearer token.

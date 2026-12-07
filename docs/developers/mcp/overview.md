@@ -21,7 +21,7 @@ Connect your local IDE or desktop assistant directly to your Intugle workspace d
 - Query business datasets and run analytical SQL directly from Cursor or Claude Desktop.
 - Inspect metadata definitions, table schemas, and business glossary concepts.
 - Select which specific agents and tools (Data Analyst, Metadata Explorer) are exposed to your client.
-- Generate and manage developer API keys from **Prompt Flow → Agent Configurator → MCP Server**.
+- Generate and manage developer API keys from **Context Flow → Agent Configurator → MCP Server**.
 
 ### 2. MCP Connectors for Agents
 Give Intugle agents access to external systems:

@@ -1,9 +1,9 @@
 {
-  "label": "Page 5 - Prompt Flow & Agents",
+  "label": "Page 5 - Context Flow & Agents",
   "position": 7,
   "collapsed": true,
   "link": {
     "type": "doc",
-    "id": "prompt-flow"
+    "id": "context-flow"
   }
 }

@@ -93,6 +93,30 @@ No. Check the artifact warning and synchronization status before you transfer th
 No. It reads configuration and the saved credential only. An expired SAS token or
 unavailable cloud location must be corrected through the storage connection test.
 
+### Cached Question Import Records (API Preview)
+
+Import restores cached question status, tags, audit fields, effective dates, and
+saved checkpoint messages. For older archives without these fields, questions use
+the legacy enabled status and empty tag lists. Null status also uses enabled status.
+Audit fields retain the recorded user names. Questions without a restored parent
+session or query are skipped.
+
+The importer changes supported legacy host paths in saved messages to `/artifacts/...`.
+Already-canonical paths remain unchanged. If a checkpoint cannot be parsed or safely
+serialized, its original bytes are preserved and a warning is logged.
+
+At the end of import, the system stages the source cloud export SAS token in Vault
+and saves a credential-free old-to-new question mapping for the later artifact copy.
+The import job reports the staging run ID, imported question count, and whether source
+export storage is available; it does not expose the source token.
+No artifact files are copied during this step. The background copy worker remains
+a separate release step, so staged records alone do not make imported artifacts usable.
+
+If source credential staging fails, import fails and requests workspace rollback.
+Temporary destination credentials are cleaned up after workspace creation.
+Source staging secrets are retained after a successful import for the later copy,
+and are removed on a handled import failure or cancellation.
+
 ## Importing a Workspace
 To import a workspace:
 1. Go to the workspaces screen and click on **Import Workspace**.

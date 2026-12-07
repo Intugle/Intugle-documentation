@@ -222,7 +222,7 @@ Click **Save Connection** to save your configuration.
 
 ## Step 5: Generate the Semantic Data Graph
 
-After saving your connection, navigate to the **Prompt Flow / Agents** page (gear icon in the left sidebar) to generate your Semantic Data Graph.
+After saving your connection, navigate to the **Context Flow / Agents** page (gear icon in the left sidebar) to generate your Semantic Data Graph.
 
 ### What is the Semantic Data Graph?
 
@@ -580,9 +580,9 @@ Now that you've completed the full workflow, explore these advanced features:
 
 | Feature | Where to Find It | What It Does |
 |---------|------------------|--------------|
-| **Add Few-Shots** | Prompt Flow → Few-Shots | Train the AI with example Q&A pairs |
-| **Manage Metadata** | Prompt Flow → Metadata | Edit table and column descriptions |
-| **Configure Agents** | Sidebar → Prompt Flow | Customize how AI agents process your queries |
+| **Add Few-Shots** | Context Flow → Few-Shots | Train the AI with example Q&A pairs |
+| **Manage Metadata** | Context Flow → Metadata | Edit table and column descriptions |
+| **Configure Agents** | Sidebar → Context Flow | Customize how AI agents process your queries |
 | **Add More Connections** | Sidebar → Data Connections | Connect databases, APIs, and cloud storage |
 
 ---
@@ -603,7 +603,7 @@ Now that you've completed the full workflow, explore these advanced features:
 
 - Contact your workspace administrator
 - Check the other pages in this documentation
-- Review the [Prompt Flow & Agents](/prompt-flow) page for AI configuration
+- Review the [Context Flow & Agents](/context-flow) page for AI configuration
 
 ---
 

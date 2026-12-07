@@ -77,7 +77,7 @@ To import a workspace:
 After your workspace is imported, complete these configuration tasks:
 
 1. **Update API Keys:** The new ChatApp deployment will require a fresh API key. You will need to update your integrations to use this newly generated key.
-2. **Background Jobs:** Post-import setup jobs for Fewshots, Analytics Catalogue, Cache Questions, Autocorrection, Row Shortlisting, and node vectorization are automatically triggered after import. The **Post-Import Setup Status** dialog shows their progress. You can also view detailed job information on the [Prompt-Flow](../../prompt-flow/index.md) **Jobs** page under Run Logs. For more details, see [Caveats: Deploying a ChatApp After Workspace Import](#caveats-deploying-a-chatapp-after-workspace-import).
+2. **Background Jobs:** Post-import setup jobs for Fewshots, Analytics Catalogue, Cache Questions, Autocorrection, Row Shortlisting, and node vectorization are automatically triggered after import. The **Post-Import Setup Status** dialog shows their progress. You can also view detailed job information on the [Context Flow](../../context-flow/index.md) **Jobs** page under Run Logs. For more details, see [Caveats: Deploying a ChatApp After Workspace Import](#caveats-deploying-a-chatapp-after-workspace-import).
    ![Post-Import Setup Status dialog](./import/after_import_vector_collection_setup/deploy-prechecks_dialog.png)
 3. **Update Compute Connection Details:** When promoting a workspace across environments (e.g., from staging to production) where the destination requires different source databases, you may need to manually edit the workspace's compute connection details to point to the correct production data source. See the [Edit Workspace Compute Connection Details](../compute-engines/edit-workspace-compute.md) guide for instructions.
 
@@ -90,7 +90,7 @@ Because Deployed ChatApps are excluded from the export bundle, you must trigger 
   ![ChatApp deployment page](./import/after_import_vector_collection_setup/deploy_chatapp_wizard_button.png)
 - The **Post-Import Setup Status** dialog shows the progress of the post-import vector collection setup jobs, including Fewshots, Analytics Catalogue, Cache Questions, Autocorrection, and Row Shortlisting.
   ![Post-Import Setup Status dialog](./import/after_import_vector_collection_setup/deploy-prechecks_dialog.png)
-- Select the view-details icon for a collection to inspect its status. You can also view these jobs in the [Prompt-Flow](../../prompt-flow/index.md) > **Jobs** page under run logs.
+- Select the view-details icon for a collection to inspect its status. You can also view these jobs in the [Context Flow](../../context-flow/index.md) > **Jobs** page under run logs.
   ![Fewshots vector collection detail dialog](./import/after_import_vector_collection_setup/after_deploy_vector_collection_failed_then_retry.png)
 
 ### 2. Vector Collection Setup & Monitoring

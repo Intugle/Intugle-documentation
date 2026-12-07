@@ -1,12 +1,13 @@
 ---
-id: prompt-flow
-title: Prompt Flow
+id: context-flow
+title: Context Flow
+slug: /context-flow
 sidebar_position: 1
 ---
 
-# Prompt Flow
+# Context Flow
 
-The **Prompt Flow** page is the control center for customizing how Intugle's AI agents think, reason, and respond to your questions. This is where you fine-tune the AI to understand your specific business context, terminology, and data.
+The **Context Flow** page is the control center for customizing how Intugle's AI agents think, reason, and respond to your questions. This is where you fine-tune the AI to understand your specific business context, terminology, and data.
 
 :::warning Admin access required
 To edit prompts, concepts, few-shots, and metadata, you must enable the **Admin** toggle (top-right corner). Without it, you can view but not modify configurations.
@@ -14,7 +15,7 @@ To edit prompts, concepts, few-shots, and metadata, you must enable the **Admin*
 
 ---
 
-## Understanding the Prompt Flow System
+## Understanding the Context Flow System
 
 When you ask Intugle a question, here's what happens behind the scenes:
 
@@ -151,7 +152,7 @@ Skills are reusable, file-based instructions that give agents specialized guidan
 
 #### Open and Edit a Skill
 
-1. Go to **Prompt Flow** → **Agent Configurator** → **Skills**.
+1. Go to **Context Flow** → **Agent Configurator** → **Skills**.
 2. In the **Skills** panel, select the skill folder and then the `SKILL.md` file or supporting resource you want to view.
 3. Update the Markdown instructions in the editor. The toolbar provides common Markdown formatting, templates, undo/redo, and fullscreen editing.
 4. Click **Save** to create a new saved version of your changes.
@@ -641,7 +642,7 @@ Activity is currently labeled **Beta** and may not be enabled in every deploymen
 ### Accessing Activity
 
 You can open Activity in two ways:
-1. **From Prompt Flow:** Open **Prompt Flow** in the left navigation and select the **Activity (Beta)** tab.
+1. **From Context Flow:** Open **Context Flow** in the left navigation and select the **Activity (Beta)** tab.
 2. **From contextual shortcuts:** Supported areas (Prompts, Few-Shots, Concepts, Memory, Metadata) include an **Activity** shortcut that opens Activity pre-filtered to that item.
 
 ### What Activity Tracks
@@ -715,7 +716,7 @@ Activity is strictly an audit log. To revert a change, restore or edit the confi
 
 ## How It All Works Together
 
-Here's a complete example of how Prompt Flow components work together:
+Here's a complete example of how Context Flow components work together:
 
 ### Scenario: User asks "What's our customer churn this quarter?"
 

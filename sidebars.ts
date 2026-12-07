@@ -146,13 +146,13 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
-      label: 'Prompt Flow',
+      label: 'Context Flow',
       collapsed: true,
       collapsible: true,
       items: [
         {
           type: 'doc',
-          id: 'prompt-flow/prompt-flow',
+          id: 'context-flow/context-flow',
           label: 'Overview',
         },
       ],

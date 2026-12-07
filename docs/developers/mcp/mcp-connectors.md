@@ -13,9 +13,9 @@ By configuring MCP connectors, your agents can perform external operations — s
 
 ## Accessing MCP Connectors
 
-1. Navigate to **Prompt Flow** in the left sidebar navigation.
+1. Navigate to **Context Flow** in the left sidebar navigation.
 2. Select **Agent Configurator**.
-3. In the left sub-navigation, click **MCP Connectors** (`#/prompt-flow/agent-configurator/connectors`).
+3. In the left sub-navigation, click **MCP Connectors** (`#/context-flow/agent-configurator/connectors`).
 
 :::info Admin Access Required
 Connecting external MCP servers and editing tool permissions requires Workspace Administrator privileges.
@@ -73,6 +73,6 @@ This ensures agents can inspect repository code and documentation to answer user
 
 All connector additions, deletions, credential updates, and tool-level permission modifications are automatically recorded in the workspace audit log:
 
-- Open **Prompt Flow** → **Activity (Beta)**.
+- Open **Context Flow** → **Activity (Beta)**.
 - Filter by Category: **Integrations**.
 - Review before-and-after diffs showing exactly which tools were enabled or disabled and which user made the change.

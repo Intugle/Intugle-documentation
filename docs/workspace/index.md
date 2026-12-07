@@ -10,7 +10,7 @@ A **Workspace** is an isolated operational environment in Intugle for a specific
 
 **Where to find it:** Expand the application sidebar. The active Workspace is the first control, above **Home**.
 
-![Expanded Intugle sidebar showing the Demo workspace switcher above Home, Data Connections, New Session, Sessions, Prompt Flow, and Profile](/img/manual/app-sidebar-expanded-current.png)
+![Expanded Intugle sidebar showing the Demo workspace switcher above Home, Data Connections, New Session, Sessions, Context Flow, and Profile](/img/manual/app-sidebar-expanded-current.png)
 
 The Workspace switcher is located at the very top of the left navigation sidebar (represented by the briefcase icon with your active workspace name, e.g. `semantic_layer_versioning ▾`).
 
@@ -73,6 +73,6 @@ Enterprise teams frequently develop queries, agents, and prompts in a developmen
 
 Intugle provides native workspace lifecycle capabilities:
 
-- **[Workspace Import & Export](../profile/workspace-lifecycle/import-export.md):** Export complete workspace archives—including prompt flows, concepts, few-shots, metadata definitions, and memory configurations—and import them into target environments with automated vector re-indexing.
+- **[Workspace Import & Export](../profile/workspace-lifecycle/import-export.md):** Export complete workspace archives—including Context Flows, concepts, few-shots, metadata definitions, and memory configurations—and import them into target environments with automated vector re-indexing.
 - **[Change Management & Versioning](../profile/workspace-lifecycle/change-management.md):** Establish baseline versions, audit differences between workspace environments, and roll back configuration updates when needed.
-- **[Workspace Activity (Beta)](../prompt-flow/index.md#tab-9--activity-beta):** Monitor a workspace-wide chronological audit trail of all configuration, data scope, and deployment changes.
+- **[Workspace Activity (Beta)](../context-flow/index.md#tab-9--activity-beta):** Monitor a workspace-wide chronological audit trail of all configuration, data scope, and deployment changes.

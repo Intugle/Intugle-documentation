@@ -57,7 +57,7 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 | **Build Dashboards** | Visualise your data with charts and metrics |
 | **Connect Data Sources** | Link databases, files, APIs, Knowledge Bases, and cloud storage |
 | **Configure Agents & MCP** | Customise prompts, author skills, connect MCP tools, and configure dev agents |
-| **Automate & Schedule** | Automate workflows with Prompt Flow and schedule background jobs |
+| **Automate & Schedule** | Automate workflows with Context Flow and schedule background jobs |
 
 ---
 
@@ -70,7 +70,7 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 | Connect databases, files, or knowledge sources | [Data Connections](./connections/index.md) |
 | Analyze data, control agents and scope, or deploy an app | [New Session](./new-session/index.md) |
 | Resume or organize a prior conversation | [Sessions](./sessions.md) |
-| Tune agent behavior and workspace AI context | [Prompt Flow](./prompt-flow/index.md) |
+| Tune agent behavior and workspace AI context | [Context Flow](./context-flow/index.md) |
 | Manage your personal account | [Profile](./profile/index.md) |
 | Integrate Intugle with another application or AI tool | [Developer & APIs](./developers/index.md) |
 

@@ -26,7 +26,7 @@ The sidebar runs along the left edge of every page. It gives you access to all s
 | Database icon | **Data Connections** | Manage your connected data sources |
 | `+` icon | **New Session** | Start a fresh AI chat session immediately |
 | Chat bubble icon | **Sessions** | Browse all your past chat sessions |
-| Gear icon | **Prompt Flow / Agents** | Agent configuration, prompts, and metadata |
+| Gear icon | **Context Flow / Agents** | Agent configuration, prompts, and metadata |
 | Sun / Moon icon | **Theme** | Switch between Light mode, Dark mode, or System theme |
 | Card icon (bottom) | **Credits** | View your workspace credit balance and usage |
 | User initials avatar | **Profile / Settings** | Workspace management and user account settings |

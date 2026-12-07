@@ -51,6 +51,48 @@ The following features are intentionally skipped during export and will not be a
 - **Deployed Artifacts / Deployed ChatApps**
 - **Dashboards and Dashboard Widgets**
 
+## Cached Question Export Metadata (API Preview)
+
+Workspace exports include cached question records, including their status, tags,
+audit fields, effective dates, and saved messages. Cached question artifact binaries
+are not included in the ZIP. Export does not start or wait for artifact synchronization.
+
+If cloud export storage is configured, `manifest.source.export_artifact_storage`
+contains its location and SAS token. The manifest also contains the question count,
+storage type, latest synchronization status, and any artifact warning.
+See [Sandbox and Artifact Storage](../../workspace/sandbox-storage.md) for configuration,
+permissions, and synchronization retry instructions.
+
+Before exporting, wait for synchronization to complete successfully. Export can
+still finish while synchronization is `OPEN`, `RUNNING`, `PARTIAL_SUCCESS`, or
+`ERROR`, but its job status includes a warning that artifacts may be missing.
+With `app_nfs` export storage, export succeeds with a warning when cached questions
+exist: their artifacts cannot transfer through a cross-environment import.
+
+The import preview API reports `cached_questions_count`,
+`has_cloud_export_storage`, and `cache_artifacts_warning`. It warns when the source
+is a different or unknown environment and no usable cloud descriptor exists.
+Same-environment previews do not show that missing-cloud warning.
+
+### Limitations and Privacy
+
+This release exposes metadata and warnings through the API. Import artifact copying
+and the corresponding dialog controls are separate release steps.
+The ZIP contains credentials, including the export SAS token. Transfer it securely,
+limit access to authorized administrators, and delete it when it is no longer needed.
+The preview response and export job status do not expose the export SAS token.
+If the configured export credential is missing or unreadable, export stops with a
+safe error; update export storage credentials and try again.
+
+### FAQ
+
+**Does a successful export mean all cached question artifacts are ready?**
+No. Check the artifact warning and synchronization status before you transfer the ZIP.
+
+**Does export test storage access or copy artifacts?**
+No. It reads configuration and the saved credential only. An expired SAS token or
+unavailable cloud location must be corrected through the storage connection test.
+
 ## Importing a Workspace
 To import a workspace:
 1. Go to the workspaces screen and click on **Import Workspace**.

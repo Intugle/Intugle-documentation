@@ -75,20 +75,41 @@ When you change the **Artifact Storage** type (for example, `app_nfs` → `adls_
 
 If your platform administrator has set the global default storage to **Azure Blob Storage** or **ADLS Gen2**, you will be prompted to enter and test Azure storage credentials directly inside the **Create Workspace** dialog, the workspace selector page (`/select-workspace`), and the **Import Workspace** wizard.
 
-## Cached Question Export Storage (API Preview)
+## Cached Question Export Storage
 
-This preview provides a separate cloud storage location for cached question snapshots.
+This feature provides a separate cloud storage location for cached question snapshots.
 It does not change active artifact storage or the sandbox backend.
-Workspace administrators and platform administrators can configure it through the API.
-The Export Storage card and cross-environment artifact import workflow are not included in this preview.
+Workspace administrators and platform administrators can configure it in the
+**Cached Question Export Storage** card at `/profile/runtime`. When sandbox controls
+are hidden, the page is called **Artifact Storage**; the export card is still available.
+
+### Choose a Global Export Default
+
+Platform administrators can open `/admin` and select **Default Export Storage**.
+Choose App-Managed NFS, Azure Blob Storage, or ADLS Gen2. This default is independent
+of active storage and the sandbox backend. Existing workspaces keep their settings.
+
+With a cloud export default, **Create Workspace** and **Import Workspace** show a
+collapsed **Cached Question Export Storage (optional)** section. Expand it to enter
+destination export credentials. Leave all credentials empty to use App-Managed NFS.
+Partially entered credentials must be completed or cleared before submission.
+Import uses the source export location in the uploaded ZIP to copy existing artifacts;
+this optional section configures the destination workspace's future exports.
 
 ### Configure Export Storage
 
-1. Read `GET /api/v3/subscriptions/{subscription_id}/runtime-settings`.
-2. Choose `azure_blob` or `adls_gen2` for export storage.
-3. Use a container or base prefix that does not overlap active storage.
-4. Test the connection with `POST /api/v3/subscriptions/runtime-settings/test-connection` and `purpose="export"`.
-5. Save the location with `PUT /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage`.
+1. Open Workspace Settings → **Sandbox & Storage** (or **Artifact Storage**).
+2. In **Cached Question Export Storage**, choose Azure Blob Storage or ADLS Gen2.
+3. Enter an account, container/filesystem, base prefix, and SAS token. Use a location
+   that does not overlap active storage.
+4. Click **Test Connection**. On edits at the saved location, a blank SAS token tests
+   the saved export credential, not the active storage credential.
+5. Click **Save Export Storage**.
+
+<!-- Screenshot: Cached Question Export Storage card with cloud fields and sync status -->
+
+The API equivalent is `PUT /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage`.
+Connection tests use `POST /api/v3/subscriptions/runtime-settings/test-connection` with `purpose="export"`.
 
 The save request uses `storage_type`, `azure_account_name`, `azure_container_name`,
 `azure_base_prefix`, `azure_endpoint_suffix`, and `azure_sas_token`.
@@ -105,12 +126,14 @@ The platform export default does not make these credentials mandatory.
 
 Saving a different cloud export location starts a background synchronization run when cached questions exist.
 The worker copies existing snapshots without moving or deleting active artifacts.
-Read `export_storage.export_sync` in runtime settings for the latest status and progress counts.
+The card shows completed/total question counts and the failed count.
+You can pause and resume automatic display updates without stopping the copy.
+The API exposes the same progress through `export_storage.export_sync`.
 Runs finish with `COMPLETED`, `PARTIAL_SUCCESS`, or `ERROR`.
 Failed questions do not stop successful questions from copying.
 
 Export storage changes and duplicate retries return HTTP `409` while a synchronization run is `OPEN` or `RUNNING`.
-After correcting the storage problem, request
+After correcting the storage problem, click **Retry Sync**. The API equivalent is
 `POST /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage/sync/retry`.
 The retry copies failed questions only.
 If scheduling or storage configuration failed before questions were processed, the retry repeats the previous scope.
@@ -120,11 +143,14 @@ Resetting `storage_type` to `app_nfs` clears cloud export settings and removes t
 It does not create a second NFS copy.
 The system does not delete old cloud export snapshots when the export location changes or is reset.
 
-### Preview Limitations
+### Limitations
 
-This preview synchronizes snapshots that already exist when the export location changes.
+Synchronization copies snapshots that already exist when the export location changes.
 It also copies snapshots after cached question creation and updates.
-Setting export storage alone does not enable cross-environment artifact transfer through workspace ZIP import.
+Wait for synchronization to finish before exporting for cross-environment transfer.
+The ZIP includes storage metadata and credentials, not artifact files. The imported
+workspace uses a separate background copy job. See
+[Workspace Export & Import](../profile/workspace-lifecycle/import-export.md#background-cached-artifact-copy).
 
 ### Cached Question Changes
 
@@ -158,7 +184,10 @@ Operators can configure `CACHE_ARTIFACTS_COPY_CONCURRENCY` within a limit of one
   No. Wait for the run to finish before changing the location or credentials.
 
 :::info Security & Privacy
-- Azure SAS tokens are stored exclusively in **HashiCorp Vault**. They are never stored in the application database, never returned by API read endpoints, and never included in Workspace Export `.zip` archives.
+- Azure SAS tokens are stored in **HashiCorp Vault**, not the application database.
+  Runtime settings and progress responses do not return token values. Workspace
+  export ZIPs include source cloud export credentials for artifact transfer; handle
+  archives securely and delete them when no longer needed.
 :::
 
 ## Limitations & FAQ

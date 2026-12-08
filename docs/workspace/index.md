@@ -74,5 +74,6 @@ Enterprise teams frequently develop queries, agents, and prompts in a developmen
 Intugle provides native workspace lifecycle capabilities:
 
 - **[Workspace Import & Export](../profile/workspace-lifecycle/import-export.md):** Export complete workspace archives—including Context Flows, concepts, few-shots, metadata definitions, and memory configurations—and import them into target environments with automated vector re-indexing.
+- **[Cached Question Export Storage](./sandbox-storage.md#cached-question-export-storage):** Configure a separate cloud snapshot location for workspace transfer. Artifact files stay outside the ZIP and copy in the background after import; monitor and retry them in [Background Cached Artifact Copy](../profile/workspace-lifecycle/import-export.md#background-cached-artifact-copy).
 - **[Change Management & Versioning](../profile/workspace-lifecycle/change-management.md):** Establish baseline versions, audit differences between workspace environments, and roll back configuration updates when needed.
 - **[Workspace Activity (Beta)](../context-flow/index.md#tab-9--activity-beta):** Monitor a workspace-wide chronological audit trail of all configuration, data scope, and deployment changes.

@@ -1,31 +1,20 @@
 ---
 id: sandbox-storage
-title: Sandbox & Storage
+title: Artifact Storage
 sidebar_position: 4
 ---
 
-# Sandbox & Storage {#sandbox--storage}
+# Artifact Storage {#artifact-storage}
 
-The **Sandbox & Storage** tab (`/profile/runtime`) lets workspace administrators configure the code-execution sandbox backend and artifact storage location for the active workspace. This tab is available for all workspace compute engine types.
+The **Artifact Storage** page (`/profile/runtime`) lets workspace administrators configure the artifact storage location for the active workspace. This page is available for all workspace compute engine types.
 
-<!-- Screenshot: Workspace Settings — Sandbox & Storage configuration form -->
+<!-- Screenshot: Workspace Settings — Artifact Storage configuration form -->
 
 ## Overview & Prerequisites
 
-- **Workspace Administrators** and **Platform Administrators** can view and update Sandbox & Storage settings for a workspace.
-- **Platform Administrators** can also configure global defaults for **newly created** workspaces in the Admin Control Center (`/admin` → **Default Sandbox & Storage**). Changing global defaults only affects future workspaces and does not modify existing workspaces.
+- **Workspace Administrators** and **Platform Administrators** can view and update artifact storage settings for a workspace.
+- **Platform Administrators** can also configure global defaults for **newly created** workspaces in the Admin Control Center (`/admin` → **Default Artifact Storage**). Changing global defaults only affects future workspaces and does not modify existing workspaces.
 - Internal cluster parameters (such as Kubernetes namespaces and shared PVC names) are managed by platform operations and are not exposed in workspace settings.
-
-## Supported Combinations
-
-| Sandbox Backend | App-Managed NFS (`app_nfs`) | Azure Blob Storage (`azure_blob`) | ADLS Gen2 / HNS (`adls_gen2`) |
-|---|:---:|:---:|:---:|
-| **OpenShell** (`openshell`) | Supported | Supported | Supported |
-| **Microsandbox** (`microsandbox`) | Supported | Not supported | Not supported |
-
-- **Azure Blob Storage** and **ADLS Gen2** require **OpenShell** because remote Azure storage is dynamically mounted into Kubernetes sandbox pods via the Azure Blob CSI driver.
-- **Microsandbox** supports **App-Managed NFS** only.
-- Selecting an incompatible combination is prevented in the UI and rejected by the API (`HTTP 422`).
 
 ## Azure Storage Configuration & SAS Permissions
 
@@ -55,10 +44,10 @@ Click **Test Connection** before saving (or during workspace creation / import).
 ## Rotating a SAS Token
 
 To rotate an expiring SAS token on the **same** Azure storage type, storage account, container/filesystem, and normalized base prefix:
-1. Enter the new SAS token in **Sandbox & Storage** and click **Test Connection** (optional — the API also validates automatically on save).
+1. Enter the new SAS token in **Artifact Storage** and click **Test Connection** (optional — the API also validates automatically on save).
 2. Click **Save Settings**.
 
-No background migration runs for a SAS-only rotation. The new token is saved in HashiCorp Vault, active caches across platform services are invalidated immediately, and running OpenShell sandboxes automatically refresh their mount credentials.
+No background migration runs for a SAS-only rotation. The new token is saved in HashiCorp Vault, and active caches across platform services are invalidated immediately.
 
 ## Async Storage Migration
 
@@ -69,7 +58,7 @@ When you change the **Artifact Storage** type (for example, `app_nfs` → `adls_
 3. **Delta catch-up**: A second pass copies any files created or modified in the source storage while the initial copy was running.
 4. **Atomic cutover**: Credentials and active settings switch atomically once the copy completes, and all services immediately switch to the new storage.
 5. **Source preservation**: Files in your previous storage are **never deleted** by Intugle.
-6. **Edit lock & failure recovery**: All Sandbox & Storage edits are locked while a migration is `migrating` or `failed`. If a migration fails or times out, your previous storage remains active and you can either **Retry Migration** or **Cancel Migration** to unlock settings.
+6. **Edit lock & failure recovery**: All artifact storage edits are locked while a migration is `migrating` or `failed`. If a migration fails or times out, your previous storage remains active and you can either **Retry Migration** or **Cancel Migration** to unlock settings.
 
 ## Workspace Creation & Workspace Import
 
@@ -78,16 +67,17 @@ If your platform administrator has set the global default storage to **Azure Blo
 ## Cached Question Export Storage
 
 This feature provides a separate cloud storage location for cached question snapshots.
-It does not change active artifact storage or the sandbox backend.
+It does not change active artifact storage.
+Availability depends on the API, jobhandler, and UI versions installed in your
+environment; confirm support with your administrator.
 Workspace administrators and platform administrators can configure it in the
-**Cached Question Export Storage** card at `/profile/runtime`. When sandbox controls
-are hidden, the page is called **Artifact Storage**; the export card is still available.
+**Cached Question Export Storage** card at `/profile/runtime`.
 
 ### Choose a Global Export Default
 
 Platform administrators can open `/admin` and select **Default Export Storage**.
 Choose App-Managed NFS, Azure Blob Storage, or ADLS Gen2. This default is independent
-of active storage and the sandbox backend. Existing workspaces keep their settings.
+of active storage. Existing workspaces keep their settings.
 
 With a cloud export default, **Create Workspace** and **Import Workspace** show a
 collapsed **Cached Question Export Storage (optional)** section. Expand it to enter
@@ -98,7 +88,7 @@ this optional section configures the destination workspace's future exports.
 
 ### Configure Export Storage
 
-1. Open Workspace Settings → **Sandbox & Storage** (or **Artifact Storage**).
+1. Open Workspace Settings → **Artifact Storage**.
 2. In **Cached Question Export Storage**, choose Azure Blob Storage or ADLS Gen2.
 3. Enter an account, container/filesystem, base prefix, and SAS token. Use a location
    that does not overlap active storage.
@@ -176,12 +166,17 @@ Operators can configure `CACHE_ARTIFACTS_COPY_CONCURRENCY` within a limit of one
 
 ### Export Storage FAQ
 
-- **Does export storage require OpenShell?**
-  No. Export storage is separate from active storage and is not mounted into the sandbox.
 - **Does saving export storage move active files?**
   No. It copies cached question snapshots to the export location.
 - **Can I edit export storage during synchronization?**
   No. Wait for the run to finish before changing the location or credentials.
+- **Does a successful workspace export confirm that all artifacts were copied?**
+  No. Export does not synchronize or package artifact files. Check synchronization
+  status and any export warning before transferring the archive.
+- **Where do I monitor imported cached artifacts?**
+  Open **Post-Import Setup Status** and check **Cached Question Artifacts**. See
+  [Background Cached Artifact Copy](../profile/workspace-lifecycle/import-export.md#background-cached-artifact-copy)
+  for same-environment, cross-environment, skipped-copy, and retry behavior.
 
 :::info Security & Privacy
 - Azure SAS tokens are stored in **HashiCorp Vault**, not the application database.
@@ -192,10 +187,8 @@ Operators can configure `CACHE_ARTIFACTS_COPY_CONCURRENCY` within a limit of one
 
 ## Limitations & FAQ
 
-- **Can I switch from OpenShell + Azure storage directly to Microsandbox + App NFS?**
-  Yes. Change **Sandbox Backend** to `Microsandbox` (which automatically sets **Artifact Storage** to `App-Managed NFS`) and save. Intugle migrates your artifacts back to App-Managed NFS before switching the sandbox backend.
 - **Does changing global defaults in `/admin` migrate existing workspaces?**
-  No. Global defaults apply only to newly created workspaces. Existing workspaces keep their configured settings until an admin updates them in **Sandbox & Storage**.
+  No. Global defaults apply only to newly created workspaces. Existing workspaces keep their configured settings until an admin updates them in **Artifact Storage**.
 - **Why did my ADLS Gen2 connection test fail on the Rename check?**
   Your SAS token is missing the Move (`m`) permission (or Hierarchical Namespace is not enabled on the storage account). Generate a container SAS token with `sp=racwdlme` (or switch to `azure_blob` for flat non-HNS storage accounts).
 - **Will my old files be deleted after migration completes?**

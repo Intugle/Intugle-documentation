@@ -39,6 +39,7 @@ When you export a workspace, the system captures the following core components:
 - `analytics-catalogue` (Custom concepts)
 - `universal-instruction`
 - `use-case summary`
+- Supported ChatApp deployment definitions, dashboard definitions, and widgets from newer archives
 
 ### Chat History (Filtered)
 To keep the export lightweight and relevant, **general chat history is NOT exported**.
@@ -47,11 +48,16 @@ Only user query sessions that are functionally required are included:
 - **Data Products:** Sessions linked to generated data products.
 
 ## What is NOT Included?
-The following features are intentionally skipped during export and will not be available in the newly imported workspace:
-- **Deployed Artifacts / Deployed ChatApps**
-- **Dashboards and Dashboard Widgets**
+The ZIP does not contain running compute instances, or cached question
+artifact binaries. Supported ChatApp, dashboard, and widget definitions can be restored
+from newer archives, but their runtime setup is a separate import/deployment step.
+Older archives may not contain these definitions.
 
-## Cached Question Export Metadata (API Preview)
+## Cached Question Export Metadata
+
+**Availability:** The workflow below requires matching API, jobhandler, and UI versions
+that support cached artifact export/import. Ask your administrator to confirm support
+in your environment before relying on artifact transfer.
 
 Workspace exports include cached question records, including their status, tags,
 audit fields, effective dates, and saved messages. Cached question artifact binaries
@@ -60,7 +66,7 @@ are not included in the ZIP. Export does not start or wait for artifact synchron
 If cloud export storage is configured, `manifest.source.export_artifact_storage`
 contains its location and SAS token. The manifest also contains the question count,
 storage type, latest synchronization status, and any artifact warning.
-See [Sandbox and Artifact Storage](../../workspace/sandbox-storage.md) for configuration,
+See [Artifact Storage](../../workspace/sandbox-storage.md) for configuration,
 permissions, and synchronization retry instructions.
 
 Before exporting, wait for synchronization to complete successfully. Export can
@@ -94,7 +100,7 @@ No. Check the artifact warning and synchronization status before you transfer th
 No. It reads configuration and the saved credential only. An expired SAS token or
 unavailable cloud location must be corrected through the storage connection test.
 
-### Cached Question Import Records (API Preview)
+### Cached Question Import Records
 
 Import restores cached question status, tags, audit fields, effective dates, and
 saved checkpoint messages. For older archives without these fields, questions use
@@ -121,8 +127,8 @@ and are removed on a handled import failure or cancellation.
 
 ### Background Cached Artifact Copy
 
-**Prerequisites:** Deploy the API and jobhandler versions that support cached artifact
-copy. Cloud export storage needs a valid source SAS token with read access. The
+**Prerequisites:** Your environment must have API and jobhandler versions that support
+cached artifact copy. Cloud export storage needs a valid source SAS token with read access. The
 destination active artifact storage needs write access. Retry requires workspace or
 platform administrator access.
 
@@ -197,12 +203,16 @@ To import a workspace:
    ![Vector Collection Options](./import/3_after_upload_import_menu_vc_optoins.png)
 
    **Vector Collections: Recreate vs. Copy**
-   - **Copy:** The system will perform a direct snapshot copy of vector collections from the source workspace to the new one. This is faster but only works if the source and destination are on the same environment.
-   - **Recreate:** The system skips copying and will rebuild or re-embed the vector collections from scratch using your database rows and background processing jobs. Use this when importing across different environments.
+    - **Copy:** The system copies compatible vector collection snapshots from the source workspace. This can work within or across environments when source access and compatibility checks pass.
+    - **Recreate:** The system rebuilds or re-embeds vector collections using destination database rows and background processing jobs. Use this when copy is unavailable or when you want to rebuild against different data.
    
    **ℹ️ Note:** The application will automatically select the appropriate option (Copy or Recreate) based on your source and destination environments. It is advised to keep the auto-selected option unless you are certain you need to override it.
 
-4. Click **Import** and wait for the process to complete.
+4. If shown, expand **Cached Question Export Storage (optional)** to configure the
+   destination workspace's future exports. Leave credentials empty to use App-Managed NFS.
+   These fields do not replace the source storage descriptor used to copy imported artifacts.
+5. Review any cached-artifact warning before proceeding. Click **Import** and wait
+   for workspace creation to finish; artifact copying can continue afterwards.
    ![Import Progress](./import/4_after_clicking_impprt.png)
 
 
@@ -210,13 +220,16 @@ To import a workspace:
 After your workspace is imported, complete these configuration tasks:
 
 1. **Update API Keys:** The new ChatApp deployment will require a fresh API key. You will need to update your integrations to use this newly generated key.
-2. **Background Jobs:** Post-import setup jobs for Fewshots, Analytics Catalogue, Cache Questions, Autocorrection, Row Shortlisting, and node vectorization are automatically triggered after import. The **Post-Import Setup Status** dialog shows their progress. You can also view detailed job information on the [Context Flow](../../context-flow/index.md) **Jobs** page under Run Logs. For more details, see [Caveats: Deploying a ChatApp After Workspace Import](#caveats-deploying-a-chatapp-after-workspace-import).
+2. **Background Jobs:** Post-import setup jobs for Fewshots, Analytics Catalogue, Cache Questions, Autocorrection, Row Shortlisting, and node vectorization are automatically triggered after import. When cached questions are restored, the separate **Cached Question Artifacts** row reports copy progress or a skipped-copy notice. The **Post-Import Setup Status** dialog shows these results. See [Background Cached Artifact Copy](#background-cached-artifact-copy) for storage rules and retry. You can also view job information on the [Context Flow](../../context-flow/index.md) **Jobs** page under Run Logs.
    ![Post-Import Setup Status dialog](./import/after_import_vector_collection_setup/deploy-prechecks_dialog.png)
 3. **Update Compute Connection Details:** When promoting a workspace across environments (e.g., from staging to production) where the destination requires different source databases, you may need to manually edit the workspace's compute connection details to point to the correct production data source. See the [Edit Workspace Compute Connection Details](../compute-engines/edit-workspace-compute.md) guide for instructions.
 
 
 ## Caveats: Deploying a ChatApp After Workspace Import
-Because Deployed ChatApps are excluded from the export bundle, you must trigger a new ChatApp deployment for the newly imported workspace. The deployment process following a workspace import has specific monitoring and setup steps:
+Restoring ChatApp definitions is not the same as completing runtime setup. Use the
+supported import options or deployment workflow for the destination workspace, and
+check post-import setup before using the app. Cached artifact copying is independent
+of vector setup; wait for its completion before relying on imported artifacts.
 
 ### 1. Launch the ChatApp Deployment
 - Click the **Deploy ChatApp Wizard** button to start the process.

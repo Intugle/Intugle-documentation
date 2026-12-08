@@ -25,7 +25,7 @@ Turn off specialists that do not apply to the question. For example, disable **W
 
 ### Data Exploration & Code Execution
 
-Explicitly select the **Python Code** tool to execute data analysis code with **Data Exploration**; `Python Code` is excluded from default tools and only runs when explicitly selected (selecting it also enables workspace file access). Runs that only generate SQL/tables or use workspace file tools without **Python Code** do not start a sandbox, while requests with charts enabled in response structure prestart the shared sandbox for chart generation.
+Explicitly select the **Python Code** tool to execute data analysis code with **Data Exploration**; `Python Code` is excluded from default tools and only runs when explicitly selected (selecting it also enables workspace file access).
 
 ## Data (Scope)
 

@@ -76,8 +76,9 @@ Same-environment previews do not show that missing-cloud warning.
 
 ### Limitations and Privacy
 
-This release exposes metadata, warnings, background artifact copying, progress, and
-retry through the API. The corresponding dialog controls are a separate release step.
+The export dialog shows cached-artifact warnings while export runs and keeps them
+visible after the download starts. The import preview shows warnings before submission.
+The post-import status dialog shows **Cached Question Artifacts** progress and retry.
 The ZIP contains credentials, including the export SAS token. Transfer it securely,
 limit access to authorized administrators, and delete it when it is no longer needed.
 The preview response and export job status do not expose the export SAS token.
@@ -118,7 +119,7 @@ Temporary destination credentials are cleaned up after workspace creation.
 Source staging secrets are retained after a successful import for the background copy,
 and are removed on a handled import failure or cancellation.
 
-### Background Cached Artifact Copy (API Preview)
+### Background Cached Artifact Copy
 
 **Prerequisites:** Deploy the API and jobhandler versions that support cached artifact
 copy. Cloud export storage needs a valid source SAS token with read access. The
@@ -138,13 +139,24 @@ After workspace import completes, cached artifacts copy independently of vector 
 The destination uses its configured active artifact storage, not its export storage.
 Workspace creation does not wait for copy completion.
 
-**Progress:** The existing import deploy-prechecks API adds `key="cache_artifacts"` with
+**Progress:** Open **Post-Import Setup Status** from the workspace status pill or HUD.
+The **Cached Question Artifacts** row shows completed/total questions and failed counts.
+When copy is skipped, its notice remains available after other jobs finish. A skipped
+copy is not a successful file transfer.
+
+<!-- Screenshot: Cached Question Artifacts row showing partial failure and Retry -->
+
+The import deploy-prechecks API adds `key="cache_artifacts"` with
 the name **Cached Question Artifacts**. It reports completed and total question counts,
 passed and failed counts, and `method="copy"` or `method="skip"`. A skipped copy shows:
 “Source workspace has no cloud export storage configured for cross-environment copy.”
 Skipped files were not transferred; a completed import alone does not make them usable.
 
-**Retry:** Correct source or destination storage access, then call:
+**Retry:** Correct source or destination storage access, then click **Retry** on the
+cached artifact row. Only workspace and platform administrators can use this control.
+Artifact retry is independent of the vector setup job; it does not restart vector
+collections. While an artifact copy is active, a second retry is not available.
+The API equivalent is:
 
 ```http
 POST /api/v3/subscriptions/{subscription_id}/cache-artifacts/retry
@@ -165,8 +177,7 @@ The source Vault secret remains after partial failure, error, or copy cancellati
 and is deleted after successful copy. Workspace hard delete also cleans up retained
 source secrets. Cleanup failures are logged without credentials.
 
-**Limitations:** UI progress and retry controls arrive in the separate UI release.
-Copy cannot restore artifacts absent from source storage or replace an expired SAS
+**Limitations:** Copy cannot restore artifacts absent from source storage or replace an expired SAS
 token automatically. For an unusable exported token, correct the source storage
 credentials and create a new export/import.
 

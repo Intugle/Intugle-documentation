@@ -76,8 +76,8 @@ Same-environment previews do not show that missing-cloud warning.
 
 ### Limitations and Privacy
 
-This release exposes metadata and warnings through the API. Import artifact copying
-and the corresponding dialog controls are separate release steps.
+This release exposes metadata, warnings, background artifact copying, progress, and
+retry through the API. The corresponding dialog controls are a separate release step.
 The ZIP contains credentials, including the export SAS token. Transfer it securely,
 limit access to authorized administrators, and delete it when it is no longer needed.
 The preview response and export job status do not expose the export SAS token.
@@ -109,13 +109,69 @@ At the end of import, the system stages the source cloud export SAS token in Vau
 and saves a credential-free old-to-new question mapping for the later artifact copy.
 The import job reports the staging run ID, imported question count, and whether source
 export storage is available; it does not expose the source token.
-No artifact files are copied during this step. The background copy worker remains
-a separate release step, so staged records alone do not make imported artifacts usable.
+No artifact files are copied during the record-restoration step. After the import job
+completes, a separate background worker copies the files. Wait for that worker before
+using imported cached question artifacts.
 
 If source credential staging fails, import fails and requests workspace rollback.
 Temporary destination credentials are cleaned up after workspace creation.
-Source staging secrets are retained after a successful import for the later copy,
+Source staging secrets are retained after a successful import for the background copy,
 and are removed on a handled import failure or cancellation.
+
+### Background Cached Artifact Copy (API Preview)
+
+**Prerequisites:** Deploy the API and jobhandler versions that support cached artifact
+copy. Cloud export storage needs a valid source SAS token with read access. The
+destination active artifact storage needs write access. Retry requires workspace or
+platform administrator access.
+
+After workspace import completes, cached artifacts copy independently of vector setup:
+
+- With cloud export storage, the worker reads exported snapshots in the same or a
+  different environment.
+- Without cloud export storage, a verified same-environment import reads source active
+  storage. Older questions can use their source thread artifacts when no snapshot exists.
+- Cross-environment imports without cloud export storage skip artifact copy. An unknown
+  source environment also skips this local-copy path for safety.
+- Imports with no restored cached questions start no artifact-copy job.
+
+The destination uses its configured active artifact storage, not its export storage.
+Workspace creation does not wait for copy completion.
+
+**Progress:** The existing import deploy-prechecks API adds `key="cache_artifacts"` with
+the name **Cached Question Artifacts**. It reports completed and total question counts,
+passed and failed counts, and `method="copy"` or `method="skip"`. A skipped copy shows:
+“Source workspace has no cloud export storage configured for cross-environment copy.”
+Skipped files were not transferred; a completed import alone does not make them usable.
+
+**Retry:** Correct source or destination storage access, then call:
+
+```http
+POST /api/v3/subscriptions/{subscription_id}/cache-artifacts/retry
+Content-Type: application/json
+
+{"retry_all": false}
+```
+
+The body is optional. The default retries failed questions. A global failure or
+cancellation retries the previous scope because some questions may not have been
+attempted. Set `retry_all` to `true` to retry every question from the original import
+after a failed run. The response contains `run_id`, `job_id`, `total_questions`, and
+`status`; poll the import deploy-prechecks API for progress.
+
+An active copy returns HTTP `409`. Completed or skipped copies have no failed run
+to retry. Previously copied matching files are skipped during retry.
+The source Vault secret remains after partial failure, error, or copy cancellation
+and is deleted after successful copy. Workspace hard delete also cleans up retained
+source secrets. Cleanup failures are logged without credentials.
+
+**Limitations:** UI progress and retry controls arrive in the separate UI release.
+Copy cannot restore artifacts absent from source storage or replace an expired SAS
+token automatically. For an unusable exported token, correct the source storage
+credentials and create a new export/import.
+
+**Does vector “Recreate” disable artifact copying?** No. Artifact copying has its own
+source-storage and environment checks.
 
 ## Importing a Workspace
 To import a workspace:

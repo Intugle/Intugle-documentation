@@ -65,7 +65,9 @@ Before diving in, here are the core concepts you will encounter throughout Intug
 
 | If you need to... | Start here |
 |---|---|
-| Choose, create, govern, configure [Sandbox & Storage](./workspace/sandbox-storage.md), or promote a workspace | [Workspace](./workspace/index.md) |
+| Choose, create, govern, or promote a workspace | [Workspace](./workspace/index.md) |
+| Configure cached question export storage or its global default | [Cached Question Export Storage](./workspace/sandbox-storage.md#cached-question-export-storage) |
+| Transfer cached question artifacts with a workspace or retry an import copy | [Workspace Import/Export](./profile/workspace-lifecycle/import-export.md#background-cached-artifact-copy) |
 | Ask a quick question or browse published apps | [Home](./homepage/index.md) |
 | Connect databases, files, or knowledge sources | [Data Connections](./connections/index.md) |
 | Analyze data, control agents and scope, or deploy an app | [New Session](./new-session/index.md) |

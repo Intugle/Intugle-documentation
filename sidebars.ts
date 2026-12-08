@@ -54,7 +54,7 @@ const sidebars: SidebarsConfig = {
         {
           type: 'doc',
           id: 'workspace/sandbox-storage',
-          label: 'Sandbox & Storage',
+          label: 'Artifact Storage',
         },
         {
           type: 'category',

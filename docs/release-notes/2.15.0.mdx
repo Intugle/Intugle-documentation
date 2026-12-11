@@ -9,17 +9,34 @@ import TabItem from '@theme/TabItem';
 
 **Release type:** minor
 
-:::info Intugle Flow
-This release covers the Intugle platform microservices. For the Intugle Flow
-visual agent builder (Langflow fork), see the [Intugle Flow Release Notes (1.0.3 → 1.14.0)](../intugle-flow/intugle-flow-release-notes).
-:::
-
 <Tabs>
   <TabItem value="release-notes" label="Release Notes" default>
 
 ## What's new
 
 Covers: API 3.28.12 · UI 3.28.13 · Agent v2 4.29.11 · Jobhandler Async 4.28.4 · Scheduler 0.1.7 (everything after API 3.27.13 / UI 3.27.11 / Agent v2 4.28.0 / Jobhandler 4.27.7 / Scheduler 0.1.5). AI Services has no new release.
+
+### 🧩 Intugle Flow — Visual Agent Builder
+
+Intugle Flow, the visual low-code agent builder powering `flow-dev.intugle.ai`, has been upgraded from v1.0.3 to v1.14.0 — spanning 7,164 commits, 1,302 features, and 3,403 fixes across nine major releases.
+
+**Highlights:**
+
+| Feature | What it does |
+|---|---|
+| 🧠 **Agentic canvas** | Drag-and-drop agents with tool mode — any component can act as a tool. Multi-agent workflows with memory and human-in-the-loop. |
+| 🧩 **150+ integrations** | OpenAI, Anthropic, Google, Azure, AWS Bedrock, Groq, NVIDIA, WatsonX, LiteLLM — plus 29 provider bundles including IBM, Composio, and partner extensions. |
+| 📚 **Knowledge Bases** | PDF/DOCX ingestion, chunk staging for deployments, per-job chunk counting, and no-sidecar storage. |
+| 🔗 **A2A protocol** | Agents call agents across services with native protocol support and outbound call tracing. |
+| 🔌 **MCP servers** | Expose flows as MCP tools. Database-backed server persistence, per-server provisioning, and scoped tool caches. |
+| 🚀 **v2 Workflow API (GA)** | Sync and async workflow execution with content-block streaming, durable background runs, and multi-worker serving. |
+| 🏢 **Enterprise features** | WorkOS SSO, Composio OAuth app connections, anonymous public sharing, RBAC permissions, audit logging, IAM policy enforcement. |
+| 📦 **Deployments** | Guided deployment wizard, deployment tweak policy, artifact resolution for KBs/MBs, and deploy-button replacement. |
+| 📊 **Evaluations** | Flow evaluation against test datasets with scoring — enabled by default. |
+| 🔄 **Guided migration** | Step-by-step instance migration wizard: destinations, secret key, pause/resume, database/KB/file copies. |
+| 🛡️ **Security** | Custom component admin gates, embedded mode, SSRF protection, IP rate limiting, credential masking in traces, SHA-256 API keys. |
+
+➡️ **[Full Intugle Flow Release Notes (1.0.3 → 1.14.0)](../intugle-flow/intugle-flow-release-notes)** — feature-by-feature breakdown with developer notes.
 
 ### 🎙️ Voice input in chat
 
@@ -138,6 +155,7 @@ No changes in this release.
 | Jobhandler Async | `4.28.4` | `4.28.4` | `e23faf51` | `jobhandler-async` |
 | AI Services | `1.3.0` | `1.3.0` | `ab8fce7f` | `ai-services` |
 | Scheduler | `0.1.8` | `0.1.8` | `2e19106` | `scheduler` |
+| **Intugle Flow** | `1.13.5` | `v1.14.0` | `d441cef0` | `intugle-flow` |
 
 ### Summary of changes
 
@@ -182,6 +200,16 @@ No changes in this release.
 #### Scheduler
 
 - mem0 memory sync scheduling, CA bundle propagation, MCP_REQUEST_STATE_SECRET support.
+
+#### Intugle Flow
+
+- Forked from Langflow, customised with 29 provider bundles (Azure, Google, AWS, WatsonX, IBM, Composio), WorkOS SSO, and enterprise deployment tooling.
+- Agentic canvas with Tool Mode, dynamic model discovery, and 150+ integrations.
+- Knowledge Bases with PDF/DOCX ingestion, chunk staging, and no-sidecar storage.
+- A2A protocol, MCP server persistence, v2 Workflow API (GA).
+- Enterprise: RBAC, audit logging, anonymous public auth, guided instance migration, upgrade checks.
+- Flow evaluations, admin gates, embedded mode, SSRF protection, credential masking.
+- ➡️ [Full developer notes](../intugle-flow/intugle-flow-release-notes)
 
 ### Breaking changes
 

@@ -156,4 +156,10 @@ Intugle Flow is a customised fork of Langflow. These release notes compile the m
 
 ---
 
+## Related
+
+- [Intugle 2.15.0 Platform Release Notes](../release-notes/2.15.0.mdx) — Latest platform microservice release (API, UI, Agent v2, Jobhandler, Scheduler).
+
+---
+
 [Back to Intugle Flow index](index.md)

@@ -17,3 +17,4 @@ Intugle Flow is a visual low-code platform for building AI agents, RAG pipelines
 ## Documentation Index
 
 - [Release Notes (1.0.3 → 1.14.0)](intugle-flow-release-notes) — Compiled changelog across all minor versions.
+- [Intugle 2.15.0 Platform Release Notes](../release-notes/2.15.0.mdx) — Latest platform microservice release.

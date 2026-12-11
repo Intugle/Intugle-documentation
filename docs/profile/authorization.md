@@ -71,19 +71,34 @@ User
       └── Policy 4
 ```
 
-### Managing Policies in the Application UI
+### Group Matching Rules
 
-To manage members, groups, and policies in the Intugle web interface:
+Groups also have a **Matching rules** field that accepts JSON rules evaluated using `python-rule-engine`. For A2A and MCP integrations, pass an input statement containing the values used to select a group for RLS. Intugle evaluates the statement against each group's matching rules and uses the matching groups' RLS policies. Matching rules select groups; unlike RLS `condition` filters, they do not filter rows directly. The input statement is also distinct from a policy `statements` entry.
 
-1. **Navigate to Access Control:** Open **Settings** (user icon in bottom sidebar) → **Workspace** → **Access Control**.
-2. **Access Groups:** Select the **Groups** tab to create teams (e.g., `Sales Analytics`, `Regional Reps`). Add workspace members to groups.
-3. **Policies Tab:** Select the **Policies** sub-tab to view, create, or edit policies.
-4. **Authoring Policy JSON:** 
-   - Click **+ New Policy**.
-   - Enter a descriptive policy name and description.
-   - Paste or author the policy in the interactive JSON code editor. The editor validates syntax against the Intugle authorization schema.
-   - Click **Save Policy**.
-5. **Attach Policies:** Open a user profile or group detail drawer and assign one or more policies from the policy library.
+For example, the following rules match when `customer` is `"gold"` **and** `cart.total` is greater than `1000`:
+
+```json
+{
+  "all": [
+    {
+      "path": "$.customer",
+      "value": "gold",
+      "operator": "equal"
+    },
+    {
+      "path": "$.cart.total",
+      "value": 1000,
+      "operator": "greater_than"
+    }
+  ]
+}
+```
+
+For example, an input statement containing `{"customer": "gold", "cart": {"total": 1500}}` matches these rules, so the group's RLS policies can be applied.
+
+Each `path` selects a value from the JSON data, `operator` specifies the comparison, and `value` is the value to compare against. Every rule in `all` must match for the group to match.
+
+See the `python-rule-engine` documentation for [supported operators](https://github.com/santalvarez/python-rule-engine/blob/main/docs/operators.md) and [condition structures](https://github.com/santalvarez/python-rule-engine/blob/main/docs/rules.md) (including `all`, `any`, and `not`). The **Matching rules** field uses the condition object shown above; the library's full rule examples wrap conditions in `name` and `conditions` fields.
 
 ---
 
@@ -689,3 +704,4 @@ When any OLS policy exists, unmentioned tables/columns are denied by default. Th
 | **Group aggregation** | Additive (union) |
 | **Direct vs. group** | Treated equally |
 | **Document access** | `category: "document"`, `kind: "object"`, resource = document ID (for example, `local:id-xxxx`) |
+

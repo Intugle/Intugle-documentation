@@ -6,6 +6,10 @@ sidebar_position: 1
 
 This section documents Intugle application releases and the microservice versions deployed in each environment.
 
+## Intugle Flow
+
+- [Intugle Flow — 1.0.3 → 1.14.0 (Dec 2026)](../intugle-flow/intugle-flow-release-notes) — Compiled changelog across all minor versions of the Intugle Flow fork.
+
 ## Deployed Application History
 
 | Version | API | UI | Agent v2 | Jobhandler Async | AI Services | Scheduler |

@@ -61,3 +61,7 @@ From the ChatApp card, you can:
 - Embed the ChatApp into an external website using [Embed a ChatApp](../homepage/embed-chatapp.md).
 
 Use [Context Flow → Activity (Beta)](../context-flow/index.md#tab-9--activity-beta) to review changes to deployment configuration and scope.
+
+## Browse Session Artifacts
+
+Inside an active ChatApp conversation, the **Session artifacts** drawer is closed by default. Click the folder icon in the top header bar to open the slide-over drawer, browse and preview files created during the session (text, code, Markdown, JSON, CSV, Parquet previews, images, PDFs, and media), and download artifacts when downloads are enabled in Serving Options.

@@ -13,6 +13,13 @@ Intugle's authorization system controls data access to tables and documents:
 
 Access is managed through **policies** assigned to users and groups. This document explains how policies work and how Intugle resolves conflicts when multiple policies apply.
 
+:::warning Zero-Trust Default Behavior
+Intugle enforces a **workspace-wide zero-trust (default-deny)** model as soon as **any policy** is created in the workspace—even an **empty policy** (`"statements": []`).
+
+- **No policies in the workspace:** All tables, columns, and documents are accessible by default.
+- **Any policy exists in the workspace:** Everything (all tables, columns, and documents) is **disabled by default** across the workspace. Users can only access resources explicitly granted by an `allow` statement.
+:::
+
 ---
 
 ## 1. Understanding Policies
@@ -99,6 +106,10 @@ For example, an input statement containing `{"customer": "gold", "cart": {"total
 Each `path` selects a value from the JSON data, `operator` specifies the comparison, and `value` is the value to compare against. Every rule in `all` must match for the group to match.
 
 See the `python-rule-engine` documentation for [supported operators](https://github.com/santalvarez/python-rule-engine/blob/main/docs/operators.md) and [condition structures](https://github.com/santalvarez/python-rule-engine/blob/main/docs/rules.md) (including `all`, `any`, and `not`). The **Matching rules** field uses the condition object shown above; the library's full rule examples wrap conditions in `name` and `conditions` fields.
+
+### Group Slug
+
+Groups also have a **Slug** field used to map external identity groups to Intugle groups. For ChatApps using OIDC, a group slug matching a group passed in the user's JWT determines which group is applied.
 
 ---
 
@@ -326,8 +337,8 @@ Block the `phones` table:
 
 ### Default Behavior
 
-- **No OLS policies configured**: User has unrestricted access to all tables and columns
-- **OLS policies exist**: User must have an explicit `allow` statement to access each resource
+- **No policies exist in the workspace**: User has unrestricted access to all tables and columns.
+- **Any policy exists in the workspace (including an empty or document-only policy)**: Zero-trust applies workspace-wide — all tables and columns are denied by default until explicitly granted with an `allow` statement.
 
 ---
 
@@ -610,6 +621,11 @@ Document policies use `"category": "document"` and `"kind": "object"`. Each entr
 
 **Result**: The statement denies access to the document with ID `local:id-xxxx`. Replace this example ID with the ID of the document you want to control.
 
+### Default Behavior
+
+- **No policies exist in the workspace**: User has unrestricted access to documents.
+- **Any policy exists in the workspace (including an empty or table-only policy)**: Zero-trust applies workspace-wide — all documents are denied by default until explicitly granted with an `allow` statement.
+
 ---
 
 ## 5. How Policies Combine
@@ -665,9 +681,9 @@ This table shows the expected result for common policy combinations.
 | 6 | Direct: `ALLOW *` + Group: `DENY phones.*` | All tables except phones | Specificity wins (source doesn't matter) |
 | 7 | Direct: `DENY phones.*` + Group: `ALLOW phones.*` | Phones accessible | Same specificity → allow wins |
 | 8 | Direct: `ALLOW phones.*` + Group: `DENY phones.*` | Phones accessible | Same specificity → allow wins |
-| 9 | No OLS policy defined | All tables accessible | No policy = unrestricted |
-| 10 | OLS policy exists but table not granted | Table denied | Policy exists → explicit allow required |
-| 11 | No RLS policy for a table | All rows visible | No RLS = no row filter |
+| 9 | No policies exist in the workspace | All tables, columns, and documents accessible | No policies = unrestricted |
+| 10 | Any policy exists in the workspace (even empty) and resource not granted | Tables, columns, and documents denied | Workspace-wide zero-trust → explicit allow required |
+| 11 | No RLS policy for an allowed table | All rows visible | No RLS = no row filter |
 
 ---
 
@@ -685,9 +701,9 @@ Group membership should be additive. If Group A grants and Group B denies at the
 
 If a user has both direct and group policies with the same specificity, Intugle doesn't prioritize one source over the other. Use specificity (not source) to create user-specific exceptions.
 
-### Why OLS Excludes Unlisted Resources
+### Why Intugle Uses Zero-Trust (Default Deny)
 
-When any OLS policy exists, unmentioned tables/columns are denied by default. This ensures administrators can't accidentally leave resources exposed when they intend to enforce access control.
+When any policy exists in the workspace—even an empty policy—all tables, columns, and documents are denied by default across the workspace. This ensures administrators can't accidentally leave data exposed once they begin enforcing access control.
 
 ---
 
@@ -695,12 +711,12 @@ When any OLS policy exists, unmentioned tables/columns are denied by default. Th
 
 | Feature | Behavior |
 |---------|----------|
+| **Default (no policies in workspace)** | Unrestricted access to all tables, columns, and documents |
+| **Default (any policy exists, even empty)** | Workspace-wide zero-trust — all tables, columns, and documents denied unless explicitly allowed |
 | **OLS conflict** | More specific pattern wins |
 | **OLS tiebreaker** | Allow wins at same specificity |
-| **OLS default (no policy)** | Unrestricted access |
-| **OLS default (policy exists)** | Explicit allow required for each resource |
 | **RLS combination** | OR across statements, AND within conditions |
-| **RLS default** | All rows visible if no policy |
+| **RLS default** | All rows visible on allowed tables if no RLS policy applies |
 | **Group aggregation** | Additive (union) |
 | **Direct vs. group** | Treated equally |
 | **Document access** | `category: "document"`, `kind: "object"`, resource = document ID (for example, `local:id-xxxx`) |

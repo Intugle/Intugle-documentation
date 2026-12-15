@@ -44,6 +44,26 @@ The current application labels this control **Data**. It limits the data assets 
 
 Select the required assets, click **Apply**, and verify the scope badge in the toolbar. Use **Select All** to include all assets or **Reset** to clear the selection.
 
+## Response Config
+
+**Where to find it:** Chat toolbar → **Agents** → **Response Config** (also available in **Context Flow → Agent Configurator → Prompts**).
+
+Use **Response Config** to control which structured elements appear in AI responses, such as **Charts**, **Data Tables**, **Cards**, **Use Query**, **Language Detection**, and **Suggested Questions**.
+
+### Suggested Questions
+
+- **Default:** Inactive (off) for both workspace sessions and newly deployed ChatApps.
+- **When enabled:** After answering a question, the assistant displays a **Suggested follow-ups** list below the response action bar with relevant next questions you can click to ask immediately.
+- **Visibility rules:** Suggested follow-ups appear only on the **latest completed turn** and are automatically hidden on earlier turns, archived sessions, shared conversation links, and PDF exports so conversation history stays uncluttered.
+
+## Interactive Clarification Prompts
+
+When a question is ambiguous or missing a key detail (such as a metric definition or time range), the assistant renders a dedicated **Clarification** card outside the standard **Response** box:
+
+- Selectable option pills appear beneath the clarification question on the **latest turn**. Clicking an option immediately sends a follow-up turn carrying your original question, the clarification prompt, and the selected choice.
+- You can also ignore the pills and type a custom answer in the chat input.
+- On earlier turns, archived sessions, shared links, and PDF exports, the **Clarification** card stays visible with non-interactive pills so the conversation history remains clear.
+
 ## Other Controls
 
 - Type **`@`** to select a table, file, or concept explicitly.

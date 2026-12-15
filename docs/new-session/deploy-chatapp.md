@@ -40,7 +40,7 @@ Review every deployment scope before publishing:
 | **4. Concepts Scope** | Include business definitions and metric formulas. |
 | **5. Semantic Changes** | Review semantic context changes included with the deployment. |
 | **6. Dashboards Scope** | Attach relevant dashboards to the ChatApp when supported. This does not create a dashboard. |
-| **7. Serving Options** | Configure access, APIs, and other delivery settings. |
+| **7. Serving Options** | Configure access, APIs, response components (including **Enable Suggested Questions**, off by default), and other delivery settings. |
 | **8. Scheduling** | Review any available schedule configuration. |
 | **9. Config Summary** | Review the complete configuration before publishing. |
 
@@ -61,6 +61,11 @@ From the ChatApp card, you can:
 - Embed the ChatApp into an external website using [Embed a ChatApp](../homepage/embed-chatapp.md).
 
 Use [Context Flow → Activity (Beta)](../context-flow/index.md#tab-9--activity-beta) to review changes to deployment configuration and scope.
+
+## Suggested Follow-Ups & Clarifications in ChatApps
+
+- **Suggested Questions (opt-in):** Turn on **Enable Suggested Questions** in **Serving Options** (off by default) to show clickable **Suggested follow-ups** beneath the latest completed response. Changes to this setting appear in **Config Summary** before publishing. Suggested follow-ups are omitted from older turns, shared links, and PDF exports.
+- **Clarification Prompts:** When a user's question needs clarification, the ChatApp renders a standalone **Clarification** card with clickable option pills on the latest turn and keeps earlier clarification cards visible in read-only form.
 
 ## Browse Session Artifacts
 

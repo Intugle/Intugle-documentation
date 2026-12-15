@@ -121,6 +121,13 @@ In the response configuration settings, administrators can enable the **Query Us
 - When enabled, the AI response includes the exact SQL query generated to produce the result table or chart, allowing users to verify data lineage and query logic directly in chat.
 - When disabled (default), only the final answer and visualizations are presented.
 
+#### Response Configuration: Suggested Questions
+
+In **Response Config** (and in the ChatApp Deploy Wizard under **Serving Options**), administrators can enable the **Suggested Questions** (`suggested_questions`) toggle.
+- **Default:** Disabled (`false`).
+- **When enabled:** Completed responses include up to three clickable **Suggested follow-ups** below the response actions bar on the latest turn. Older turns, archived sessions, shared links, and PDF exports hide the strip automatically, while **Agent Observability** and **Cached Questions** previews display the generated suggestions in read-only form for auditing.
+- **Clarification prompts:** Independently of this toggle, when an agent requests clarification on an ambiguous query, the UI displays a dedicated **Clarification** card with clickable option pills on the latest turn and preserves the card in read-only form on historical turns.
+
 #### Classifier Tasks
 
 In addition to standard prompt tasks, the flow supports **Classifier Tasks**:

@@ -22,7 +22,7 @@ To export an existing workspace:
 2. Click the **Three-dots Menu** next to the workspace you want to export.
    ![Three-dots Menu](./export/2_three-dots-menu.png)
 3. Select **Export** to open the two-step export dialog:
-   - **Step 1 of 2 — Export Workspace - Configure Export Storage:** Review or configure the cached question export storage backend (**App-Managed NFS**, **Azure Blob Storage**, **ADLS Gen2 (HNS)**, or **AWS S3 / S3-Compatible**). If you configure or change cloud export storage, click **Save & Migrate** and wait for synchronization to complete, then click **Next**.
+   - **Step 1 of 2 — Export Workspace - Configure Export Storage:** Review or configure the cached question export storage backend (**App-Managed NFS**, **Azure Blob Storage**, **ADLS Gen2 (HNS)**, **AWS S3 / S3-Compatible**, or **Google Cloud Storage (GCS)**). If you configure or change cloud export storage, click **Save & Migrate** and wait for synchronization to complete, then click **Next**.
    - **Step 2 of 2 — Export Workspace:** Choose optional components to include and click **Start Export** to package and download the workspace ZIP archive.
    ![Exporting workspace data dialog](./export/export-workspace-dialog.png)
 

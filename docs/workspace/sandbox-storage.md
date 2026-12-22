@@ -34,6 +34,20 @@ When selecting **AWS S3 / S3-Compatible (`aws_s3`)**, provide the following fiel
 - **Sandbox compatibility (Active Storage)**: Active `aws_s3` storage requires the **Host** sandbox backend. For **Cached Question Export Storage**, `aws_s3` works with any sandbox backend.
 - **Required IAM permissions**: `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject`, and `s3:ListBucket` scoped to the bucket and `<base_prefix>/*`.
 
+## Google Cloud Storage (GCS) Configuration {#gcs-storage}
+
+When selecting **Google Cloud Storage (`gcs`)**, provide the following fields:
+
+| Field | Required | Notes |
+|---|:---:|---|
+| **Bucket Name** | Yes | Target GCS bucket name. |
+| **Project ID** | No | Optional GCP project ID. If omitted, it is automatically detected from the Service Account JSON key. |
+| **Base Prefix** | Yes | Non-empty folder prefix inside the bucket (for example, `prod/workspace-a`). Leading and trailing `/` characters are trimmed automatically. Must not be empty, `/`, or contain `..`, `.`, `//`, or backslashes. |
+| **Service Account JSON Key** | Yes (optional on edit for the same location) | Paste or upload the GCP Service Account JSON key (`"type": "service_account"`). Stored encrypted in HashiCorp Vault, parsed strictly in-memory (never written to disk), and never returned in API responses. Leave blank when editing an existing workspace at the same location to keep saved credentials. |
+
+- **Sandbox compatibility (Active Storage)**: Active `gcs` storage requires the **Host** sandbox backend. For **Cached Question Export Storage**, `gcs` works with any sandbox backend.
+- **Required IAM permissions**: `storage.objects.get`, `storage.objects.create`, `storage.objects.delete`, and `storage.objects.list` on the target bucket (for example, the **Storage Object Admin** role scoped to the bucket).
+
 ## Azure Storage Configuration & SAS Permissions
 
 When selecting **Azure Blob Storage** or **ADLS Gen2 (HNS)**, provide the following fields:
@@ -119,7 +133,7 @@ this optional section configures the destination workspace's future exports.
 The API equivalent is `PUT /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage`.
 Connection tests use `POST /api/v3/subscriptions/runtime-settings/test-connection` with `purpose="export"`.
 
-The save request uses the provider-agnostic envelope `storage_type`, `storage_config` (non-secret metadata such as `account_name`/`container_name`/`base_prefix` for Azure or `bucket_name`/`region`/`base_prefix`/`endpoint_url`/`addressing_style` for S3), and `storage_credentials` (`sas_token` for Azure, or `aws_access_key_id`/`aws_secret_access_key`/`aws_session_token` for S3).
+The save request uses the provider-agnostic envelope `storage_type`, `storage_config` (non-secret metadata such as `account_name`/`container_name`/`base_prefix` for Azure, `bucket_name`/`region`/`base_prefix`/`endpoint_url`/`addressing_style` for S3, or `bucket_name`/`base_prefix`/`project_id` for GCS), and `storage_credentials` (`sas_token` for Azure, `aws_access_key_id`/`aws_secret_access_key`/`aws_session_token` for S3, or `service_account_json` for GCS).
 When active and export storage target the same cloud account/bucket (and endpoint for S3), equal or parent/child prefixes return HTTP `422`.
 For example, use active prefix `workspace-data/team-a` and export prefix `exports/team-a`.
 

@@ -16,6 +16,24 @@ The **Artifact Storage** page (`/profile/runtime`) lets workspace administrators
 - **Platform Administrators** can also configure global defaults for **newly created** workspaces in the Admin Control Center (`/admin` → **Default Artifact Storage**). Changing global defaults only affects future workspaces and does not modify existing workspaces.
 - Internal cluster parameters (such as Kubernetes namespaces and shared PVC names) are managed by platform operations and are not exposed in workspace settings.
 
+## AWS S3 & S3-Compatible Storage Configuration {#aws-s3-storage}
+
+When selecting **AWS S3 / S3-Compatible (`aws_s3`)**, provide the following fields:
+
+| Field | Required | Notes |
+|---|:---:|---|
+| **Bucket Name** | Yes | Target S3 bucket name. |
+| **Region** | Yes | AWS region (defaults to `us-east-1`; for S3-compatible stores such as MinIO or StorageGRID, use the configured region or `us-east-1`). |
+| **Base Prefix** | Yes | Non-empty folder prefix inside the bucket (for example, `prod/workspace-a`). Leading and trailing `/` characters are trimmed automatically. Must not be empty, `/`, or contain `..`, `.`, `//`, or backslashes. |
+| **Access Key ID** | Yes (optional on edit for the same location) | IAM or S3-compatible access key ID. Leave blank when editing an existing workspace at the same location to keep saved credentials. |
+| **Secret Access Key** | Yes (optional on edit for the same location) | Stored only in HashiCorp Vault; never stored in Postgres or returned in API responses. |
+| **Custom Endpoint URL** *(Advanced)* | No | Optional `http://` or `https://` endpoint for S3-compatible stores (**MinIO**, **NetApp StorageGRID**, **Ceph**, **Cloudflare R2**, **OCI Object Storage**). |
+| **Addressing Style** *(Advanced)* | No | `auto` (default), `path` (recommended for MinIO / StorageGRID), or `virtual`. |
+| **Session Token** *(Advanced)* | No | Optional temporary AWS STS session token. |
+
+- **Sandbox compatibility (Active Storage)**: Active `aws_s3` storage requires the **Host** sandbox backend. For **Cached Question Export Storage**, `aws_s3` works with any sandbox backend.
+- **Required IAM permissions**: `s3:GetObject`, `s3:PutObject`, `s3:DeleteObject`, and `s3:ListBucket` scoped to the bucket and `<base_prefix>/*`.
+
 ## Azure Storage Configuration & SAS Permissions
 
 When selecting **Azure Blob Storage** or **ADLS Gen2 (HNS)**, provide the following fields:
@@ -101,14 +119,11 @@ this optional section configures the destination workspace's future exports.
 The API equivalent is `PUT /api/v3/subscriptions/{subscription_id}/runtime-settings/export-storage`.
 Connection tests use `POST /api/v3/subscriptions/runtime-settings/test-connection` with `purpose="export"`.
 
-The save request uses `storage_type`, `azure_account_name`, `azure_container_name`,
-`azure_base_prefix`, `azure_endpoint_suffix`, and `azure_sas_token`.
-Use the SAS permissions listed above.
-When both locations use Azure, equal or parent/child prefixes in the same account and container return HTTP `422`.
+The save request uses the provider-agnostic envelope `storage_type`, `storage_config` (non-secret metadata such as `account_name`/`container_name`/`base_prefix` for Azure or `bucket_name`/`region`/`base_prefix`/`endpoint_url`/`addressing_style` for S3), and `storage_credentials` (`sas_token` for Azure, or `aws_access_key_id`/`aws_secret_access_key`/`aws_session_token` for S3).
+When active and export storage target the same cloud account/bucket (and endpoint for S3), equal or parent/child prefixes return HTTP `422`.
 For example, use active prefix `workspace-data/team-a` and export prefix `exports/team-a`.
 
-Create and import requests can include optional `export_artifact_storage` credentials.
-Its fields are `storage_type`, `account_name`, `container_name`, `base_prefix`, `endpoint_suffix`, and `sas_token`.
+Create and import requests can include optional `export_artifact_storage` credentials with `storage_type`, `config`, and `credentials`.
 If you omit this section, the new workspace uses `app_nfs` for export storage.
 The platform export default does not make these credentials mandatory.
 

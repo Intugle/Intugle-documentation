@@ -125,6 +125,10 @@ OLS controls access to tables and columns using **resource patterns**.
 | `table.*` | All columns of a specific table | `phones.*` = entire phones table |
 | `table.column` | Specific column only | `phones.price` = only the price column |
 
+:::note Graph Tables Exception
+Graph tables (tables containing nodes and edges) are an exception to standard OLS and RLS behavior. Only **table-level** restrictions work; **column-level** and **row-level (RLS)** rules do not work on graph tables.
+:::
+
 ### Allow and Deny
 
 OLS supports both `allow` and `deny` effects:
@@ -345,6 +349,10 @@ Block the `phones` table:
 ## 3. Row-Level Security (RLS)
 
 RLS filters rows within tables the user can already access (via OLS). It answers: "Which rows can this user see?"
+
+:::note Graph Tables Exception
+Row-Level Security (RLS) rules do not work on graph tables (tables containing nodes and edges). Only table-level OLS restrictions apply to graph tables.
+:::
 
 ### RLS Examples
 
@@ -720,4 +728,5 @@ When any policy exists in the workspace—even an empty policy—all tables, col
 | **Group aggregation** | Additive (union) |
 | **Direct vs. group** | Treated equally |
 | **Document access** | `category: "document"`, `kind: "object"`, resource = document ID (for example, `local:id-xxxx`) |
+| **Graph tables** | Table-level OLS only (column-level and RLS rules do not work). You can run queries directly on a graph table using `db.schema.<table_name>` |
 

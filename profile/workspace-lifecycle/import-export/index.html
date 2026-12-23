@@ -5,8 +5,8 @@
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Workspace Import/Export | Intugle Documentation Portal</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.intugle.ai/img/intugle-social-card.png"><meta data-rh="true" name="twitter:image" content="https://docs.intugle.ai/img/intugle-social-card.png"><meta data-rh="true" property="og:url" content="https://docs.intugle.ai/profile/workspace-lifecycle/import-export"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Workspace Import/Export | Intugle Documentation Portal"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="https://intugle.ai/intugle-icon.svg"><link data-rh="true" rel="canonical" href="https://docs.intugle.ai/profile/workspace-lifecycle/import-export"><link data-rh="true" rel="alternate" href="https://docs.intugle.ai/profile/workspace-lifecycle/import-export" hreflang="en"><link data-rh="true" rel="alternate" href="https://docs.intugle.ai/profile/workspace-lifecycle/import-export" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Workspace Lifecycle","item":"https://docs.intugle.ai/category/workspace-lifecycle"},{"@type":"ListItem","position":2,"name":"Workspace Import/Export","item":"https://docs.intugle.ai/profile/workspace-lifecycle/import-export"}]}</script><link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Intugle Documentation Portal RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="Intugle Documentation Portal Atom Feed"><link rel="stylesheet" href="/assets/css/styles.0350fae4.css">
-<script src="/assets/js/runtime~main.829dec5b.js" defer="defer"></script>
-<script src="/assets/js/main.6eccf447.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5d48f4a2.js" defer="defer"></script>
+<script src="/assets/js/main.4f8242bb.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -26,8 +26,13 @@ Before exporting, you must ensure that all changes in your semantic layer have b
 <img decoding="async" loading="lazy" alt="List Workspaces" src="/assets/images/1_list_workspaces-5bdaaee8a44ee40b02afa5552be859a4.png" width="1920" height="1080" class="img_ev3q"></li>
 <li class="">Click the <strong>Three-dots Menu</strong> next to the workspace you want to export.
 <img decoding="async" loading="lazy" alt="Three-dots Menu" src="/assets/images/2_three-dots-menu-36b062e903c39d028c6e389da334dd17.png" width="1920" height="1080" class="img_ev3q"></li>
-<li class="">Select <strong>Export</strong> and wait for the workspace data to be packaged.
+<li class="">Select <strong>Export</strong> to open the two-step export dialog:<!-- -->
+<ul>
+<li class=""><strong>Step 1 of 2 — Export Workspace - Configure Export Storage:</strong> Review or configure the cached question export storage backend (<strong>App-Managed NFS</strong>, <strong>Azure Blob Storage</strong>, <strong>ADLS Gen2 (HNS)</strong>, <strong>AWS S3 / S3-Compatible</strong>, or <strong>Google Cloud Storage (GCS)</strong>). If you configure or change cloud export storage, click <strong>Save &amp; Migrate</strong> and wait for synchronization to complete, then click <strong>Next</strong>.</li>
+<li class=""><strong>Step 2 of 2 — Export Workspace:</strong> Choose optional components to include and click <strong>Start Export</strong> to package and download the workspace ZIP archive.
 <img decoding="async" loading="lazy" alt="Exporting workspace data dialog" src="/assets/images/export-workspace-dialog-ff5c6230e7e782f98db6424942ba89eb.png" width="2742" height="1590" class="img_ev3q"></li>
+</ul>
+</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-is-included-in-the-export">What is Included in the Export?<a href="#what-is-included-in-the-export" class="hash-link" aria-label="Direct link to What is Included in the Export?" title="Direct link to What is Included in the Export?" translate="no">​</a></h2>
 <p>When you export a workspace, the system captures the following core components:</p>
@@ -116,7 +121,7 @@ Source staging secrets are retained after a successful import for the background
 and are removed on a handled import failure or cancellation.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="background-cached-artifact-copy">Background Cached Artifact Copy<a href="#background-cached-artifact-copy" class="hash-link" aria-label="Direct link to Background Cached Artifact Copy" title="Direct link to Background Cached Artifact Copy" translate="no">​</a></h3>
 <p><strong>Prerequisites:</strong> Your environment must have API and jobhandler versions that support
-cached artifact copy. Cloud export storage needs a valid source SAS token with read access. The
+cached artifact copy. Cloud export storage needs valid source credentials (SAS token for Azure or access keys for S3) with read access. The
 destination active artifact storage needs write access. Retry requires workspace or
 platform administrator access.</p>
 <p>After workspace import completes, cached artifacts copy independently of vector setup:</p>

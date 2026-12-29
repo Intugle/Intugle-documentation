@@ -160,11 +160,6 @@ const sidebars: SidebarsConfig = {
           id: 'context-flow/context-flow',
           label: 'Overview',
         },
-        {
-          type: 'doc',
-          id: 'context-flow/embeddings',
-          label: 'Embedding Models',
-        },
       ],
     },
     {

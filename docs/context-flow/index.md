@@ -64,7 +64,7 @@ The page has **nine tabs** in the left navigation panel:
 
 | Tab | Purpose |
 |---|---|
-| **Agent Configurator** | Edit agent prompts, manage skills, configure MCP connectors, and set up developer MCP servers |
+| **Agent Configurator** | Edit agent prompts, manage skills, configure embedding models, connect MCP servers, and set up developer MCP servers |
 | **Few-Shots** | Create example Q&A pairs to train the AI |
 | **Concepts** | Define business concepts and metric formulas (formerly Analytics Catalog) |
 | **Metadata** | View and edit table/column descriptions with Use Case Summary |
@@ -90,12 +90,13 @@ The **Agent Configurator** lets you customize how each AI agent processes questi
 
 ### Sub-Navigation
 
-The Agent Configurator features four dedicated sections in the left sub-navigation:
+The Agent Configurator features five dedicated sections in the left sub-navigation:
 
 | Section | What It Does |
 |---|---|
 | **Prompts** | View the visual agent flow, select active agents, edit task prompts, configure classifiers, and toggle response structures |
 | **Skills** | Manage reusable, file-based agent instructions (`SKILL.md`) and supporting workspace resources |
+| **Embeddings** | Configure platform or custom embedding providers and assign them across all 8 semantic search categories with zero-downtime re-syncs |
 | **MCP Connectors** | Connect external Model Context Protocol (MCP) servers and configure tool-level permissions for agents |
 | **MCP Server** | Access the Developer MCP Server credentials and configure local developer client integrations (Cursor, Claude Desktop) |
 
@@ -189,6 +190,19 @@ Administrators manage the seed Skills workspace used to provision skills for sub
 :::tip Skill-writing guidance
 Describe when the skill should be used, what inputs it expects, the steps it should take, and the output it must return. Include concise examples when the task has important business rules or edge cases.
 :::
+
+---
+
+### Embeddings
+
+The **Embeddings** section lets workspace administrators manage embedding provider configurations and choose which embedding model powers each of Intugle's 8 semantic search categories (**Few-shots**, **Concepts**, **User Memory**, **Metadata (Node Search)**, **Cache**, **Row Shortlisting**, **Auto-Correction**, and **Unstructured Documents**).
+
+<!-- Screenshot: Context Flow → Agent Configurator → Embeddings -->
+
+- **Embedding Configurations:** Use platform-managed models out of the box or click **Add Configuration** to connect OpenAI, Azure OpenAI, AWS Bedrock, Google Gemini, Google Vertex AI, Cohere, Hugging Face, or local AI Services models. Output dimensions auto-detect on save, credentials are stored in Vault, and each card supports **Test connection**, **Edit**, **Duplicate** (custom models), and **Delete** (when unused).
+- **Zero-Downtime Category Re-syncs:** Changing a category's model and clicking **Save → Confirm & Re-sync** rebuilds vectors into a new Qdrant collection in the background and swaps aliases atomically—queries continue serving from the previous model until the run finishes. Live run status, history, error logs, and **Abort** controls link directly to **Context Flow → Jobs → Run Logs**.
+- **Deployed ChatApp Pinning:** Deploying a ChatApp snapshots each category's active embedding model so live ChatApps keep querying their pinned vector space even if the workspace later switches models. Custom models pinned by an active ChatApp have their vector-space fields locked and cannot be deleted until the ChatApp is redeployed or removed.
+- **Full Guide:** See [Embedding Models](./embeddings.md) for provider credential fields, per-category details, immutability rules, and troubleshooting.
 
 ---
 
